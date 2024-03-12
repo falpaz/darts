@@ -11,3 +11,5 @@ Paul, Moritz, Karl und Freddi
 
 <a href="https://wiki.libsdl.org/SDL2/Installation">leeres Fenster erstellen<a>
 
+kompelieren: `cc -o sdlTestWindow -Wall -lSDL2 sdlTestWindow.c`
+
