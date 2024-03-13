@@ -5,18 +5,26 @@ enum points {POINTS_NEEDED = 501};
 struct player_score {
 	int aufnahmen;
 	int current_score;
+	float average;
+	int tons;
+	int fortytons;
+	int eightytons;
 };
 
 
 struct player_score *new_player(void){
 	struct player_score *player;
 	player = malloc(sizeof *player);
-	if (player == NULL) perror("malloc");
+	if (player == NULL) perror("malloc"); //Fehlerbehandlung
 
 	printf("new Player made\n");
 
-	player -> aufnahmen = 0;
+	player -> aufnahmen = 0; //Werte des Spielers werden initialisiert.
 	player -> current_score = POINTS_NEEDED;
+	player -> average = 0;
+	player -> tons = 0;
+	player -> fortytons = 0;
+	player -> eightytons = 0;
 	return player;
 }
 
@@ -24,11 +32,15 @@ int tell_score(struct player_score *player){ return(player -> current_score); }
 
 
 int update_score(struct player_score *player, int first_throw, int second_throw, int third_throw){
-	if (player -> current_score >= (first_throw + second_throw + third_throw)){
+	if (player -> current_score >= (first_throw + second_throw + third_throw)){ //Der Spieler bekommt die Punkte nur zugeschrieben, wenn er sich nicht überworfen hat.
 		player -> current_score -= (first_throw + second_throw + third_throw);		
 	}
 
 	player -> aufnahmen ++;
+	if((first_throw + second_throw + third_throw) >= 100) player -> tons ++; //Hat der Spieler mindestens 100 Punkte geworfen, wird die Statistik dafür aktualisiert.
+	if((first_throw + second_throw + third_throw) >= 140) player -> fortytons ++; //Hat der Spieler mindestens 140 Punkte geworfen, wird die Statistik dafür aktualisiert.
+	if((first_throw + second_throw + third_throw) >= 180) player -> eightytons ++; //Hat der Spieler 180 Punkte geworfen, wird die Statistik dafür aktualisiert.
+	player -> average = ((501 - player -> current_score) / player -> aufnahmen); //Der Average des Spielers wird neu berechnet.
 
 	return(player -> current_score);
 }

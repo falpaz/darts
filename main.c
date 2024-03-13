@@ -2,7 +2,7 @@
 #include <SDL2/SDL.h>
 #include <stdio.h>
 #include <stdbool.h>
-#include "window.c"
+#include "darts.h"
 
 //Screen dimension constants
 const int SCREEN_WIDTH = 640;

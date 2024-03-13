@@ -4,7 +4,7 @@
 #include <stdbool.h>
 
 
-void createWindow(int width, int height, SDL_Window* window, SDL_Surface* screenSurface);
+void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
 
 //Function for creating window
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface){
