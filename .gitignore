@@ -1,6 +1,4 @@
 sdlWindowTest
 examples
 main
-main.o
-window.o
-score.o
+*.o
