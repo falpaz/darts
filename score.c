@@ -15,7 +15,7 @@ struct player_score *new_player(void){
 
 	printf("new Player made\n");
 
-	player -> arrow_count = 0;
+	player -> aufnahemen = 0;
 	player -> current_score = POINTS_NEEDED;
 	
 }
