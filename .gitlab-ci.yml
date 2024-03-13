@@ -28,7 +28,7 @@ build:       # This job runs in the build stage, which runs first.
     - touch build/info.txt
   artifacts:
     paths:
-      -build/
+      - build/
 
 test:
     stage: test
