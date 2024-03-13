@@ -1,5 +1,7 @@
 # Dart Spiel
 
+[[_TOC_]]
+
 ## Gruppe 
 Paul, Moritz, Karl und Freddi
 
