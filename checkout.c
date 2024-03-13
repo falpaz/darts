@@ -9,10 +9,10 @@
 
 char* checkout (int rest, int darts);
 
-int main (int argc, char *argv[]) {
+/*int main (int argc, char *argv[]) {
     if (argc != 3) return 1;
     printf("%s \n", checkout(atoi(argv[1]), atoi(argv[2])));
-}
+}*/
 
 char* checkout (int rest, int darts) {
     if (rest == 2) return ("D1");
