@@ -1,3 +1,4 @@
 sdlTestWindow
 examples
-*.o
+main
+window
