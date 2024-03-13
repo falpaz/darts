@@ -26,6 +26,9 @@ build:       # This job runs in the build stage, which runs first.
     - echo "Building"
     - mkdir build
     - touch build/info.txt
+  artifacts:
+    paths:
+      -build/
 
 test:
     stage: test
