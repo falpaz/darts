@@ -5,10 +5,10 @@ enum points {POINTS_NEEDED = 501};
 struct player_score {
 	int arrow_count;
 	int current_score;
-}
+};
 
 
-struct player_score *new_player(){
+struct player_score *new_player(void){
 	struct player_score *player;
 	player = malloc(sizeof *player);
 	if (player == NULL) perror("malloc");
@@ -20,3 +20,13 @@ struct player_score *new_player(){
 	
 }
 
+int tell_score(struct player_score *player) return(player -> current_score);
+
+
+int update_score(struct player_score *player, int first_throw, int second_throw, int third_throw){
+	if (player -> current_score >= (first_throw + second_throw + third_throw){
+		player -> current_score -= (first_throw + second_throw + third_throw);		
+	}
+
+	return(player -> current_score);
+}

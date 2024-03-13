@@ -14,5 +14,6 @@ void createWindow(int width, int height, SDL_Window* window, SDL_Surface* screen
 
 
 //score.c
-struct player_score *new_player;
-
+struct player_score *new_player(void);
+int tell_score(struct player_score *player);
+int update_score(struct player_score *player, int first_throw, int second_throw, int third_throw);
