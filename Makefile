@@ -1,13 +1,15 @@
-CFLAGS=-std=c99 -Wall -Wextra -pedantic $(pkg-config --cflags sdl2)
+CC=gcc
+CFLAGS= -Wall -Wextra -pedantic $(shell pkg-config --cflags sdl2)
 CPFLAGS=-MMD -MF $*.d
-LDFLAGS=$(pkg-config --libs sdl2)
+LDFLAGS=$(shell pkg-config --libs sdl2)
+OBJS = main.o window.o score.o
 
 all: main
 
-main: main.o window.o score.o darts.h
-	$(CC) $^ $(LDFLAGS) -o $@
+main: $(OBJS) darts.h
+	$(CC) $(CFLAGS) $(OBJS) -o $@ $(LDFLAGS)
 
 %.o: %.c
-	$(CC) -c $< $(CFLAGS) -o $@
+	$(CC) $(CFLAGS) -c $<
 
 .PHONY: all
