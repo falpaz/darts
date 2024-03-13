@@ -13,3 +13,7 @@ Paul, Moritz, Karl und Freddi
 
 kompilieren: `cc -o sdlTestWindow -Wall -lSDL2 sdlTestWindow.c`
 
+## Konzept
+
+![konzept](konzept.jpg "konzept")
+
