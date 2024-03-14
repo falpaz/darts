@@ -33,7 +33,7 @@ struct player_score {
 	int eightytons;
 };
 int coordsToPolar(struct PolarCoordinates *c);
-enum dartboard {DARTBOARD_SIZE = 150} //der Radius der Dartscheibe
+enum dartboard {DARTBOARD_SIZE = 150}; //der Radius der Dartscheibe
 
 
 //gamecontrol.c
