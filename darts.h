@@ -13,7 +13,7 @@ int main(void);
 
 //window.c
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
-
+struct coord aim(SDL_Window* window);
 
 //score.c
 struct player_score *new_player(void);
@@ -35,8 +35,8 @@ struct player_score {
 struct coord {
 	int x;
 	int y;
-}
+};
 
 int start_game(void);
 int players_turn(struct player_score *player, int *first_throw, int *second_throw, int *third_throw);
-struct coord aim(SDL_Window* window);
+
