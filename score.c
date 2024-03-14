@@ -37,4 +37,52 @@ int update_score(struct player_score *player, int first_throw, int second_throw,
 	player -> average = ((501 - player -> current_score) / player -> aufnahmen); //Der Average des Spielers wird neu berechnet.
 
 	return(player -> current_score);
+
+}
+
+
+int coordsToPoints(struct PolarCoordinates *c){
+	int segmentsPoints;
+	float angle = c -> angle;
+	float distance = c -> distance;
+
+	float db = DARTBOARD_SIZE / 25;
+	float sb = db +  DARTBOARD_SIZE / 15;
+	float little = sb + DARTBOARD_SIZE / 2;
+	float triple = little + DARTBOARD_SIZE / 18;
+	float big = triple + DARBOARD_SIZE / 3;
+	float d_double = big + DARTBOARD_SIZE /3; 
+
+
+	if (anlge < 9) segmentPoints = 6;
+	else if (angle < 27) segmentPoints = 13;
+	else if (angle < 45) segmentPoints = 4;
+	else if (angle < 63) segmentPoints = 18;
+	else if (angle < 81) segmentPoints = 1;
+	else if (angle < 99) segmentPoints = 20;
+	else if (angle < 117) segmentPoints = 5;
+	else if (angle < 135) segmentPoints = 2;
+	else if (angle < 153) segmentPoints = 9;
+	else if (angle < 179) segmentPoints = 14;
+	else if (angle < 189) segmentPoints = 11;  
+	else if (angle < 207) segmentPoints = 8; 
+	else if (angle < 225) segmentPoints = 18; 
+	else if (angle < 243) segmentPoints = 7; 
+	else if (angle < 261) segmentPoints = 19;
+	else if(angle < 279) segmentPoints = 3;
+	else if (angle < 297) segmentPoints = 17;
+	else if (angle < 305) segmentPoints = 2; 
+	else if (angle < 333) segmentPoints = 15;
+	else if(angle < 351) segmentPoints= 10; 
+	else segmentPoints = 6;
+
+	if (distance < db) return 50;
+	else if (distance < sb) return 25;
+	else if (distance < little) return(segmentPoints);
+	else if (distance < triple) return(segmentPoints * 3);
+	else if (distance < big) return(segmentPoints);
+	else if (distance < d_double) return(segmentPoints * 2);
+	else return 0;
+
+
 }

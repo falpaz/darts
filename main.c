@@ -16,6 +16,7 @@ int main(void)
     SDL_Surface* screenSurface = NULL;
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, window, screenSurface);
+    
 
     //Destroy window
     SDL_DestroyWindow(window);
