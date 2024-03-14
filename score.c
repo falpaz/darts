@@ -2,21 +2,15 @@
 
 enum points {POINTS_NEEDED = 501};
 
-struct player_score {
-	int aufnahmen;
-	int current_score;
-	float average;
-	int tons;
-	int fortytons;
-	int eightytons;
-};
 
-
+	
+	
 struct player_score *new_player(void){
 	struct player_score *player;
 	player = malloc(sizeof *player);
 	if (player == NULL) perror("malloc"); //Fehlerbehandlung
 
+	
 	printf("new Player made\n");
 
 	player -> aufnahmen = 0; //Werte des Spielers werden initialisiert.

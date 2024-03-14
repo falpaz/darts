@@ -18,6 +18,10 @@ int update_score(struct player_score *player, int first_throw, int second_throw,
 struct player_score {
 	int aufnahmen;
 	int current_score;
+	float average;
+	int tons;
+	int fortytons;
+	int eightytons;
 };
 
 
