@@ -16,6 +16,16 @@ int main(void)
     SDL_Surface* screenSurface = NULL;
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, window, screenSurface);
+    
+    //Game Loop
+    SDL_Event e; 
+    bool quit = false; 
+    while(quit == false){ 
+        while(SDL_PollEvent(&e)){ 
+            if(e.type == SDL_QUIT) 
+            quit = true; 
+        } 
+    }
 
     //Destroy window
     SDL_DestroyWindow(window);
