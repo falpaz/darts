@@ -1,8 +1,4 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdbool.h>
-#include <math.h>
-#include <string.h>
+#include "darts.h"
 
 #define checkl(a,b) if (rest == a && darts >= b)
 #define check(a,b) if (rest == a && darts == b)

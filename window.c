@@ -1,7 +1,5 @@
 //Using SDL and standard IO
-#include <SDL2/SDL.h>
-#include <stdio.h>
-#include <stdbool.h>
+#include "darts.h"
 
 
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
