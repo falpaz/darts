@@ -10,9 +10,14 @@ const int SCREEN_HEIGHT = 480;
 
 int main(void)
 {
-    printf("Klappt\n");
+    const int FPS = 60;
+    const int frameDelay = 1000 / FPS;
+    Uint32 frameStart;
+    int frameTime;
+
     //The window we'll be rendering to
     SDL_Window* window;
+
     //The surface contained by the window
     SDL_Surface* surface = NULL;
     struct coord coords;
@@ -21,6 +26,9 @@ int main(void)
     SDL_Event e;
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface);
+
+    SDL_Renderer* game_renderer = SDL_CreateRenderer(window,-1, SDL_RENDERER_PRESENTVSYNC);
+
     Sint32 white = SDL_MapRGBA(surface->format, 255, 255, 255, 255);
     SDL_Rect rect1 = {.x = 0, .y = 0, .w = 10, .h = SCREEN_HEIGHT};
     SDL_Rect rect2 = {.x = 0, .y = 0, .w = SCREEN_WIDTH, .h = 2};
@@ -28,19 +36,28 @@ int main(void)
     if (SDL_FillRect(surface, &rect1, white) != 0) {
         SDL_Log("Malen des Rechtecks fehlgeschlagen! SDL_Error: %s\n",SDL_GetError());
     }
-    
-    bool quit = false;
-    while(quit == false){
-        SDL_UpdateWindowSurface(window);
-        SDL_PollEvent(&e);
+    //game loop
+    while(SDL_PollEvent(&e) != 0){
+        
         switch(e.type){
             case SDL_QUIT:
-                quit = true;
+                exit(0);
             case SDL_KEYDOWN:
-                quit = true;
+                rect1.x += 1;
         }
-        rect1.x += 1;
+        frameStart = SDL_GetTicks();
+
+        // wie viel zeit vergangen?
+        frameTime = SDL_GetTicks() - frameStart;
+
+        //warten bis zum nächsten Frame
+        if(frameDelay > frameTime)
+        {
+            SDL_Delay(frameDelay - frameTime);
+        }
+        SDL_UpdateWindowSurface(window);
     }
+
     
     
     //Destroy window
