@@ -5,6 +5,7 @@
 #include <math.h>
 #include <string.h>
 #include <stdbool.h>
+#include <unistd.h>
 
 //main.c
 int main(void);
@@ -17,7 +18,7 @@ struct coord{
 	int y;
 };
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
-struct coord aim(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
+struct coord aim(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface, SDL_Event* event);
 
 //score.c
 struct player_score *new_player(void);
