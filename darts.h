@@ -12,6 +12,10 @@ int main(void);
 
 
 //window.c
+struct coord{
+	int x;
+	int y;
+};
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
 struct coord aim(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
 
@@ -38,4 +42,4 @@ int players_turn(struct player_score *player, int *first_throw, int *second_thro
 struct PolarCoordinates{
 	float angle; 
 	float distance; 
-}
+};
