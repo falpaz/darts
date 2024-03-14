@@ -37,4 +37,23 @@ int update_score(struct player_score *player, int first_throw, int second_throw,
 	player -> average = ((501 - player -> current_score) / player -> aufnahmen); //Der Average des Spielers wird neu berechnet.
 
 	return(player -> current_score);
+
+}
+
+
+int coordsToPoints(struct PolarCoordinates *c){
+	int segmentsPoints;
+	float angle = c -> angle;
+
+	if (anlge < 9) segmentPoints = 6;
+	else if (angle < 27) segmentPoints = 13;
+	else if (angle < 45) segmentPoints = 4;
+	else if (angle < 63) segmentPoints = 18;
+	else if (angle < 81) segmentPoints = 1;
+	else if (angle < 99) segmentPoints = 20;
+	else if (angle < 117) segmentPoints = 5;
+	else if (angle < 135) segmentPoints = 2;
+	else if (angle < 153) segmentPoints = 9;
+	else if (angle < 179) segmentPoints = 14
+
 }

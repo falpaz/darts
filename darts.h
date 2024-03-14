@@ -27,6 +27,8 @@ struct player_score {
 	int fortytons;
 	int eightytons;
 };
+int coordsToPolar(struct PolarCoordinates *c);
+
 
 
 //gamecontrol.c
