@@ -42,7 +42,7 @@ int update_score(struct player_score *player, int first_throw, int second_throw,
 
 
 int coordsToPoints(struct PolarCoordinates *c){
-	int segmentsPoints;
+	int segmentPoints;
 	float angle = c -> angle;
 	float distance = c -> distance;
 
@@ -50,11 +50,11 @@ int coordsToPoints(struct PolarCoordinates *c){
 	float sb = db +  DARTBOARD_SIZE / 15;
 	float little = sb + DARTBOARD_SIZE / 2;
 	float triple = little + DARTBOARD_SIZE / 18;
-	float big = triple + DARBOARD_SIZE / 3;
+	float big = triple + DARTBOARD_SIZE / 3;
 	float d_double = big + DARTBOARD_SIZE /3; 
 
 
-	if (anlge < 9) segmentPoints = 6;
+	if (angle < 9) segmentPoints = 6;
 	else if (angle < 27) segmentPoints = 13;
 	else if (angle < 45) segmentPoints = 4;
 	else if (angle < 63) segmentPoints = 18;
