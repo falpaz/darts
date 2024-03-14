@@ -38,9 +38,4 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_S
     }
 }
 
-struct coord aim(SDL_Window* window){
-    struct coord coords;
-    coords.x = 1;
-    coords.y = 1;
-    return coords;
-}
+
