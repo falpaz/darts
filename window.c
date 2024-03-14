@@ -32,20 +32,15 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_S
             //Update the surface
             SDL_UpdateWindowSurface(window);
             
-            //Hack to get window to stay up
         }
     }
 }
 
-struct coord aim(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window){
+struct coord aim(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* surface){
     struct coord coords;
     coords.x = 1;
     coords.y = 1;
-
-    SDL_Surface *surface = SDL_GetWindowSurface(window);
-    if (surface == NULL) {
-        SDL_Log("Oberfläche nicht erhalten! SDL_Error: %s\n", SDL_GetError());
-    }
+    printf("Klappt");
 
     Sint32 white = SDL_MapRGBA(surface->format, 255, 255, 255, 255);
     SDL_Rect rect1 = {.x = 0, .y = 0, .w = 10, .h = SCREEN_HEIGHT};

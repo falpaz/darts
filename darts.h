@@ -13,7 +13,7 @@ int main(void);
 
 //window.c
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
-
+struct coord aim(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface);
 
 //score.c
 struct player_score *new_player(void);
