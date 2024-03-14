@@ -53,6 +53,7 @@ int coordsToPoints(struct PolarCoordinates *c){
 	float big = triple + DARBOARD_SIZE / 3;
 	float d_double = big + DARTBOARD_SIZE /3; 
 
+
 	if (anlge < 9) segmentPoints = 6;
 	else if (angle < 27) segmentPoints = 13;
 	else if (angle < 45) segmentPoints = 4;
@@ -82,5 +83,6 @@ int coordsToPoints(struct PolarCoordinates *c){
 	else if (distance < big) return(segmentPoints);
 	else if (distance < d_double) return(segmentPoints * 2);
 	else return 0;
+
 
 }
