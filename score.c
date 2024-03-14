@@ -54,6 +54,16 @@ int coordsToPoints(struct PolarCoordinates *c){
 	else if (angle < 117) segmentPoints = 5;
 	else if (angle < 135) segmentPoints = 2;
 	else if (angle < 153) segmentPoints = 9;
-	else if (angle < 179) segmentPoints = 14
-
+	else if (angle < 179) segmentPoints = 14;
+	else if (angle < 189) segmentPoints = 11;  
+	else if (angle < 207) segmentPoints = 8; 
+	else if (angle < 225) segmentPoints = 18; 
+	else if (angle < 243) segmentPoints = 7; 
+	else if (angle < 261) segmentPoints = 19;
+	else if(angle < 279) segmentPoints = 3;
+	else if (angle < 297) segmentPoints = 17;
+	else if (angle < 305) segmentPoints = 2; 
+	else if (angle < 333) segmentPoints = 15;
+	else if(angle < 351) segmentPoints= 10; 
+	else segmentPoints = 6;
 }
