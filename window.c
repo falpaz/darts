@@ -22,6 +22,7 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
 
            else
         {
+            SDL_UpdateWindowSurface(*window);
             //Get window surface
             *screenSurface = SDL_GetWindowSurface(*window);
 
@@ -29,7 +30,7 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
             SDL_FillRect(*screenSurface, NULL, SDL_MapRGB( (*screenSurface)->format, 0xA9, 0xA9, 0xA9) ); //Fenster wird grau gefärbt. Der Hexadezimalcode wurde ergoogelt.
             
             //Update the surface
-            SDL_UpdateWindowSurface(*window);
+            
 
 
             
@@ -55,7 +56,7 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
             SDL_FreeSurface(img);
 
             SDL_UpdateWindowSurface(*window);
-
+        
             
         }
     }

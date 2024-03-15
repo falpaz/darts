@@ -17,7 +17,7 @@ int main(void)
 
     //The window we'll be rendering to
     SDL_Window* window;
-
+    SDL_Renderer* renderer;
     //The surface contained by the window
     SDL_Surface* surface = NULL;
     struct coord coords;
@@ -25,37 +25,40 @@ int main(void)
 
     SDL_Event e;
 
-    createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface);
+    createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &renderer);
 
-    SDL_Renderer* game_renderer = SDL_CreateRenderer(window,-1, SDL_RENDERER_PRESENTVSYNC);
+    renderer = SDL_CreateRenderer(window,-1, SDL_RENDERER_PRESENTVSYNC);
+    
 
-    Sint32 white = SDL_MapRGBA(surface->format, 255, 255, 255, 255);
+    //Sint32 white = SDL_MapRGBA(surface->format, 255, 255, 255, 255);
     SDL_Rect rect1 = {.x = 0, .y = 0, .w = 10, .h = SCREEN_HEIGHT};
-    SDL_Rect rect2 = {.x = 0, .y = 0, .w = SCREEN_WIDTH, .h = 2};
 
-    if (SDL_FillRect(surface, &rect1, white) != 0) {
+    if (SDL_RenderDrawRect(renderer, &rect1) != 0) {
         SDL_Log("Malen des Rechtecks fehlgeschlagen! SDL_Error: %s\n",SDL_GetError());
     }
     //game loop
-    while(SDL_PollEvent(&e) != 0){
-        
-        switch(e.type){
-            case SDL_QUIT:
-                exit(0);
-            case SDL_KEYDOWN:
-                rect1.x += 1;
+    for(;;){
+        while(SDL_PollEvent(&e) != 0){
+            switch(e.type){
+                case SDL_QUIT:
+                    exit(0);
+                case SDL_KEYDOWN:
+                    rect1.x += 1;
+            }
         }
-        frameStart = SDL_GetTicks();
+    SDL_RenderClear(renderer);
+    frameStart = SDL_GetTicks();
 
-        // wie viel zeit vergangen?
-        frameTime = SDL_GetTicks() - frameStart;
+    // wie viel zeit vergangen?
+    frameTime = SDL_GetTicks() - frameStart;
 
-        //warten bis zum nächsten Frame
-        if(frameDelay > frameTime)
-        {
-            SDL_Delay(frameDelay - frameTime);
-        }
-        SDL_UpdateWindowSurface(window);
+    //warten bis zum nächsten Frame
+    if(frameDelay > frameTime)
+    {
+        SDL_Delay(frameDelay - frameTime);
+    }
+    SDL_RenderPresent(renderer);
+    SDL_UpdateWindowSurface(window);
     }
 
     
