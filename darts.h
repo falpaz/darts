@@ -25,7 +25,8 @@ struct coord{
 };
 
 
-void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface);
+void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture);
+struct coord aim(SDL_Renderer *renderer, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 
 
