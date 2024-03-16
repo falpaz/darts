@@ -20,7 +20,7 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
             printf( "Window could not be created! SDL_Error: %s\n", SDL_GetError() );
         }
 
-           else
+           /*else
         {
             SDL_UpdateWindowSurface(*window);
             //Get window surface
@@ -58,35 +58,57 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
             SDL_UpdateWindowSurface(*window);
         
             
+        }*/
+    }
+}
+//Hilfsfunktion fürs Zielen, lässt ein Rechteck zwischen den Rändern hin und her schweben
+//axis: 0 indiziert horizontale bewegung, 1 vertikale Bewegung
+//direction: 1 ist bewegung nach rechts bzw. unten, -1 bewegung nach links, bzw. oben
+void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT){
+    if(axis == 0){
+        switch(*direction){
+            case 1:
+                if(rect->x >= (SCREEN_WIDTH-rect->w)){
+                    *direction = -1;
+                    rect->x -= 10;
+                }
+                else{
+                    rect->x += 10;
+                    
+                }
+                break;
+            case -1:
+                if(rect->x <= 0){
+                    *direction = 1;
+                    rect->x += 10;
+                }
+                else{
+                    rect->x -= 10;
+                }
+                break;
         }
     }
-
-
+    else{
+        switch(*direction){
+            case 1:
+                if(rect->y >= (SCREEN_HEIGHT-rect->h)){
+                    *direction = -1;
+                    rect->y -= 10; 
+                }
+                else{
+                    rect->y += 10;
+                }
+            case -1:
+                if(rect->y <= rect->h){
+                    *direction = 1;
+                    rect->y += 10;
+                }
+                else{
+                    rect->y -= 10;
+                }
+        }
+    }
 }
 
-/*struct coord aim(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* surface, SDL_Event* event){
-    struct coord coords;
-    
-    
 
-    Sint32 white = SDL_MapRGBA(surface->format, 255, 255, 255, 255);
-    SDL_Rect rect1 = {.x = 0, .y = 0, .w = 10, .h = SCREEN_HEIGHT};
-    SDL_Rect rect2 = {.x = 0, .y = 0, .w = SCREEN_WIDTH, .h = 2};
-
-    if (SDL_FillRect(surface, &rect1, white) != 0) {
-        SDL_Log("Malen des Rechtecks fehlgeschlagen! SDL_Error: %s\n",SDL_GetError());
-    }
-    //Bar oszilliert von Links nach rechts, um x-koordinate zu ermitteln
-    while(SDL_PollEvent(&event)){
-        switch(event->type){
-            case SDL_KEYDOWN:
-                coords.x = rect1.x + 5;
-                break;
-            default:
-                //rect1.x += 1;
-                sleep(1);
-        }
-    }
-    return coords;
-}*/
 

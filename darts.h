@@ -11,6 +11,8 @@
 #include <SDL_video.h>
 #include <unistd.h>
 
+
+
 //main.c
 int main(void);
 
@@ -21,9 +23,11 @@ struct coord{
 	int x;
 	int y;
 };
-void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface);
 
-struct coord aim(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window* window, SDL_Surface* screenSurface, SDL_Event* event);
+
+void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface);
+void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+
 
 
 //score.c

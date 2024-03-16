@@ -16,8 +16,8 @@ int main(void)
     int frameTime;
 
     //The window we'll be rendering to
-    SDL_Window* window;
-    SDL_Renderer* renderer;
+    SDL_Window *window;
+    SDL_Renderer *renderer;
     //The surface contained by the window
     SDL_Surface* surface = NULL;
     struct coord coords;
@@ -25,17 +25,13 @@ int main(void)
 
     SDL_Event e;
 
-    createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &renderer);
+    createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface);
 
     renderer = SDL_CreateRenderer(window,-1, SDL_RENDERER_PRESENTVSYNC);
+
     
-
-    //Sint32 white = SDL_MapRGBA(surface->format, 255, 255, 255, 255);
-    SDL_Rect rect1 = {.x = 0, .y = 0, .w = 10, .h = SCREEN_HEIGHT};
-
-    if (SDL_RenderDrawRect(renderer, &rect1) != 0) {
-        SDL_Log("Malen des Rechtecks fehlgeschlagen! SDL_Error: %s\n",SDL_GetError());
-    }
+    SDL_Rect rect1 = {.x = 0, .y = 0, .w = 2, .h = SCREEN_HEIGHT};
+    int direction = 1;
     //game loop
     for(;;){
         while(SDL_PollEvent(&e) != 0){
@@ -46,19 +42,24 @@ int main(void)
                     rect1.x += 1;
             }
         }
-    SDL_RenderClear(renderer);
-    frameStart = SDL_GetTicks();
+        frameStart = SDL_GetTicks();
 
-    // wie viel zeit vergangen?
-    frameTime = SDL_GetTicks() - frameStart;
+        // wie viel zeit vergangen?
+        frameTime = SDL_GetTicks() - frameStart;
 
-    //warten bis zum nächsten Frame
-    if(frameDelay > frameTime)
-    {
-        SDL_Delay(frameDelay - frameTime);
-    }
-    SDL_RenderPresent(renderer);
-    SDL_UpdateWindowSurface(window);
+        //warten bis zum nächsten Frame
+        if(frameDelay > frameTime)
+        {
+            SDL_Delay(frameDelay - frameTime);
+        }
+        oscillate(&rect1, 0, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
+        printf("%d\n", rect1.x);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 0);
+        SDL_RenderClear(renderer);
+
+        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+        SDL_RenderFillRect(renderer, &rect1);
+        SDL_RenderPresent(renderer);
     }
 
     
