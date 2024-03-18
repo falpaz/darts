@@ -42,10 +42,9 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
 struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH, int SCREEN_HEIGHT){
     struct coord coords;
 
-    const int FPS = 60;
-    const int frameDelay = 1000 / FPS;
-    Uint32 frameStart;
-    int frameTime;
+    
+    
+    
 
     SDL_Event e;
 
@@ -64,16 +63,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
                     break;
             }
         }
-        frameStart = SDL_GetTicks();
-
-        // wie viel zeit vergangen?
-        frameTime = SDL_GetTicks() - frameStart;
-
-        //warten bis zum nächsten Frame
-        if(frameDelay > frameTime)
-        {
-            SDL_Delay(frameDelay - frameTime);
-        }
+        delay();
         oscillate(&rect1, 0, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
         SDL_RenderClear(renderer);
@@ -96,21 +86,16 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
                     break;
             }
         }
-        frameStart = SDL_GetTicks();
-
-        // wie viel zeit vergangen?
-        frameTime = SDL_GetTicks() - frameStart;
-
-        //warten bis zum nächsten Frame
-        if(frameDelay > frameTime)
-        {
-            SDL_Delay(frameDelay - frameTime);
-        }
+        delay();
+        //bewege rechteck
         oscillate(&rect2, 1, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
+        //hintergrund
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 0);
         SDL_RenderClear(renderer);
+        //Textur/Bild rendern
         SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+        //Fadenkreuz malen
         SDL_RenderFillRect(renderer, &rect1);
         SDL_RenderFillRect(renderer, &rect2);
         SDL_RenderPresent(renderer);
@@ -126,7 +111,7 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
         switch(*direction){
             case 1:
                 if(rect->x >= (SCREEN_WIDTH-rect->w)){
-                    //am rechten Rand? => drehe richtung um
+                    //am rechten Rand? => drehe richtung um, sonst bewege weiter
                     *direction = -1;
                     rect->x -= 10;
                 }
@@ -137,7 +122,7 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
                 break;
             case -1:
                 if(rect->x <= 0){
-                    //am linken Rand? => drehe richtung um
+                    //am linken Rand? => drehe richtung um, sonst bewege weiter
                     *direction = 1;
                     rect->x += 10;
                 }
@@ -150,7 +135,7 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
     else{
         switch(*direction){
             case 1:
-                //am unteren rand? drehe richtung um
+                //am unteren rand? drehe richtung um, sonst bewege weiter
                 if(rect->y >= (SCREEN_HEIGHT-rect->h)){
                     *direction = -1;
                     rect->y -= 10; 
@@ -160,6 +145,7 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
                 }
                 break;
             case -1:
+                //am oberen rand? drehe richtung um, sonst bewege weiter
                 if(rect->y <= rect->h){
                     *direction = 1;
                     rect->y += 10;
@@ -171,6 +157,21 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
         }
     }
 }
+//Regelmässige delays, damit nicht unnötig viel gerendert wird 
+void delay(void){
+    int FPS = 60;
+    int delay = 1000 / FPS;
+    int time;
+    int start;
 
+    start = SDL_GetTicks();
 
+    // wie viel zeit vergangen?
+    time = SDL_GetTicks() - start;
 
+    //warten bis zum nächsten Frame
+    if(delay > time)
+    {
+        SDL_Delay(delay - time);
+    }
+}
