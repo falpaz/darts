@@ -24,5 +24,11 @@ struct PolarCoordinates kartToPolar(flaot x, flaot y){
 	return polarcoords;
 }
 
+int absToRelCoords(struct coord *c){
+	
+	c -> x -= (SCREEN_WIDTH / 2);
+	c -> y -= (SCREEN_HEIGHT / 2);
 
+	return 0;
+}
 

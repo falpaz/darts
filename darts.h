@@ -60,3 +60,4 @@ struct PolarCoordinates{
 	float distance;
  
 };
+int absToRelCoords(struct coord *c);
