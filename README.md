@@ -19,3 +19,11 @@ kompilieren: `cc -o sdlTestWindow -Wall sdlTestWindow.c -lSDL2`
 
 ![konzept](konzept.jpg "konzept")
 
+
+## Projektaufbau
+
+
+```mermaid
+graph Aufbau;
+    main --> createWindow;
+end

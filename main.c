@@ -27,8 +27,7 @@ int main(void)
     
     //Destroy window
     SDL_DestroyWindow(window);
-	
-	printf("window destroyed\n");   
+	 
 
     //Quit SDL subsystems
     SDL_Quit();
