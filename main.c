@@ -23,7 +23,6 @@ int main(void)
     SDL_Event event;
     
     coords = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
-    printf("x: %d, y: %d\n", coords.x, coords.y);
     for(;;){
         SDL_PollEvent(&event);
     }

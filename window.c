@@ -52,6 +52,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     SDL_Rect rect1 = {.x = 0, .y = 0, .w = 2, .h = SCREEN_HEIGHT};
     int direction = 1;
     bool aiming = true;
+    SDL_Rect dartscheibe = {.x = 170, .y = 90, .w = 300, .h = 300};
     while(aiming){
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){
@@ -76,7 +77,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         oscillate(&rect1, 0, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
         SDL_RenderClear(renderer);
-        SDL_RenderCopy(renderer, texture, NULL, NULL );
+        SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         SDL_RenderFillRect(renderer, &rect1);
         SDL_RenderPresent(renderer);
@@ -108,7 +109,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         oscillate(&rect2, 1, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 0);
         SDL_RenderClear(renderer);
-        SDL_RenderCopy(renderer, texture, NULL, NULL );
+        SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         SDL_RenderFillRect(renderer, &rect1);
         SDL_RenderFillRect(renderer, &rect2);
