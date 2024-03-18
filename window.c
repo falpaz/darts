@@ -1,7 +1,7 @@
 //Using SDL and standard IO
 #include "darts.h"
 
-const int move_speed = 4;
+const int move_speed = 2;
 
 //Function for creating window
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture){
@@ -47,11 +47,11 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     
 
     SDL_Event e;
-
+	const int yBias = 0; //korrektion der Dartscheibe
     SDL_Rect rect1 = {.x = 0, .y = 0, .w = 2, .h = SCREEN_HEIGHT};
     int direction = 1;
     bool aiming = true;
-    SDL_Rect dartscheibe = {.x = (SCREEN_WIDTH-600)/2, .y = (SCREEN_HEIGHT-600)/2, .w = 600, .h = 600};
+    SDL_Rect dartscheibe = {.x = (SCREEN_WIDTH-600)/2, .y = ((SCREEN_HEIGHT-600)/2)+yBias, .w = 600, .h = 600+yBias};
     while(aiming){
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){

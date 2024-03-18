@@ -46,6 +46,8 @@ int coordsToPoints(struct PolarCoordinates *c){
 	float angle = c -> angle;
 	float distance = c -> distance;
 
+	distance = distance * 0.97; // korrektur für ungenauigkeit der Scheibe
+	printf("manipulierte Distance: %lf\n", distance);
 	float db = DARTBOARD_SIZE / 25;
 	float sb = db +  DARTBOARD_SIZE / 15;
 	float little = sb + DARTBOARD_SIZE / 2;
@@ -66,9 +68,9 @@ int coordsToPoints(struct PolarCoordinates *c){
 	else if (angle < 117) segmentPoints = 5;
 	else if (angle < 135) segmentPoints = 12;
 	else if (angle < 153) segmentPoints = 9;
-	else if (angle < 179) segmentPoints = 14;
-	else if (angle < 189) segmentPoints = 11;  
-	else if (angle < 207) segmentPoints = 8; 
+	else if (angle < 178) segmentPoints = 14;
+	else if (angle < 193) segmentPoints = 11;  
+	else if (angle < 208) segmentPoints = 8; 
 	else if (angle < 225) segmentPoints = 16; 
 	else if (angle < 243) segmentPoints = 7; 
 	else if (angle < 261) segmentPoints = 19;
