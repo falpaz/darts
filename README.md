@@ -24,6 +24,6 @@ kompilieren: `cc -o sdlTestWindow -Wall sdlTestWindow.c -lSDL2`
 
 
 ```mermaid
-graph TB
-    main --> createWindow 
+graph Aufbau;
+    main --> createWindow;
 end
