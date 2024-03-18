@@ -23,14 +23,23 @@ int main(void)
     SDL_Event event;
     
     coords = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
+    printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
+    absToRelCoords(&coords);
+    printf("Relativ zum Bullseye: %d %d\n", coords.x, coords.y);
+    struct PolarCoordinates pols = kartToPolar(coords.x, coords.y);
+    printf("Polar %f %f\n", pols.angle, pols.distance);
     
     
-    //Destroy window
-    SDL_DestroyWindow(window);
 	 
 
     //Quit SDL subsystems
-    SDL_Quit();
+    for(;;){
+        SDL_PollEvent(&event);
+        if(event.type == SDL_QUIT){
+            break;
+        }
+        delay();
+    }
 
 
     return 0;

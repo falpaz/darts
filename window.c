@@ -51,7 +51,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     SDL_Rect rect1 = {.x = 0, .y = 0, .w = 2, .h = SCREEN_HEIGHT};
     int direction = 1;
     bool aiming = true;
-    SDL_Rect dartscheibe = {.x = 170, .y = 90, .w = 300, .h = 300};
+    SDL_Rect dartscheibe = {.x = (SCREEN_WIDTH-400)/2, .y = (SCREEN_HEIGHT-400)/2, .w = 400, .h = 400};
     while(aiming){
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){

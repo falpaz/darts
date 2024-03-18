@@ -3,7 +3,6 @@
 #define checkl(a,b) if (rest == a && darts >= b)
 #define check(a,b) if (rest == a && darts == b)
 
-char* checkout (int rest, int darts);
 
 /*
 Per Angabe des Restscores und der Anzahl an verbelibenden Darts wird der Weg zum Checkout berechnet.

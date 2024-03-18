@@ -1,6 +1,6 @@
 #include "darts.h"
 
-enum points {POINTS_NEEDED = 501};
+const int DARTBOARD_SIZE = SCREEN_HEIGHT/2;
 
 
 	

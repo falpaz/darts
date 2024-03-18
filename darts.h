@@ -15,7 +15,7 @@
 
 //main.c
 int main(void);
-enum screen {SCREEN_WIDTH = 640, SCREEN_HEIGHT = 480};
+enum screen {SCREEN_WIDTH = 1280, SCREEN_HEIGHT = 720};
 
 
 //window.c
@@ -30,8 +30,19 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *img, int SCREEN_WIDTH, int
 void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 void delay(void);
 
+//kartToPolar 
+struct PolarCoordinates kartToPolar(int x, int y);
+//Struct für die kartTopolar Funktion
+struct PolarCoordinates{
+	float angle; 
+	float distance;
+ 
+};
+int absToRelCoords(struct coord *c);
 
 //score.c
+enum points {POINTS_NEEDED = 501};
+
 struct player_score *new_player(void);
 int tell_score(struct player_score *player);
 int update_score(struct player_score *player, int first_throw, int second_throw, int third_throw);
@@ -45,19 +56,11 @@ struct player_score {
 };
 
 int coordsToPoints(struct PolarCoordinates *c);
-enum dartboard {DARTBOARD_SIZE = 150}; //der Radius der Dartscheibe
+ //der Radius der Dartscheibe
 
 
 //gamecontrol.c
 int start_game(void);
 int players_turn(struct player_score *player, int *first_throw, int *second_throw, int *third_throw);
 
-//kartToPolar 
-struct PolarCoordinates kartToPolar(int x, int y);
-//Struct für die kartTopolar Funktion
-struct PolarCoordinates{
-	float angle; 
-	float distance;
- 
-};
-int absToRelCoords(struct coord *c);
+
