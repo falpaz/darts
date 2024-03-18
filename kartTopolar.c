@@ -10,7 +10,7 @@ struct PolarCoordinates kartToPolar(int x, int y){
 	polarcoords.distance = sqrt(pow(x,2) + pow(y, 2));	
 	
 	//Winkel im Polarsystem 
-	polarcoords.angle = 360 - atan2f(y, x);
+	polarcoords.angle = atan2f(y, x);
 	//In grad umrechnen
 	polarcoords.angle = (polarcoords.angle * 180) / M_PI;
 			

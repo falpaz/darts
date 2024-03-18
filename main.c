@@ -29,9 +29,8 @@ int main(void)
     struct PolarCoordinates pols = kartToPolar(coords.x, coords.y);
     printf("Polar %f %f\n", pols.angle, pols.distance);
     
-    
-	 
-
+    int points = coordsToPoints(&pols);
+    printf("%d\n", points);
     //Quit SDL subsystems
     for(;;){
         SDL_PollEvent(&event);

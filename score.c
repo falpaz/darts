@@ -1,6 +1,6 @@
 #include "darts.h"
 
-const int DARTBOARD_SIZE = SCREEN_HEIGHT/2;
+const int DARTBOARD_SIZE = 210;
 
 
 	
@@ -52,6 +52,9 @@ int coordsToPoints(struct PolarCoordinates *c){
 	float triple = little + DARTBOARD_SIZE / 18;
 	float big = triple + DARTBOARD_SIZE / 3;
 	float d_double = big + DARTBOARD_SIZE /3; 
+
+	printf("db: %f	sb: %f	little: %f 	triple: %f 	big: %f	double: %f\n"
+		,db, sb, little, triple, big, d_double);
 
 
 	if (angle < 9) segmentPoints = 6;
