@@ -47,7 +47,7 @@ int coordsToPoints(struct PolarCoordinates *c){
 	float distance = c -> distance;
 
 	//distance += 0.275 * distance;  // korrektur für ungenauigkeit der Scheibe
-	printf("manipulierte Distance: %lf\n", distance);
+	//printf("manipulierte Distance: %lf\n", distance);
 
 	float db = DARTBOARD_SIZE / 25;
 	float sb = db +  DARTBOARD_SIZE / 15;
