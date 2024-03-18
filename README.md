@@ -22,6 +22,8 @@ kompilieren: `cc -o sdlTestWindow -Wall sdlTestWindow.c -lSDL2`
 
 ## Projektaufbau
 
+
+```mermaid
 graph TB
     subgraph "main.c"
     main --> test
