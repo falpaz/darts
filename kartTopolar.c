@@ -3,7 +3,7 @@
 
 
 
-struct PolarCoordinates kartToPolar(flaot x, flaot y){
+struct PolarCoordinates kartToPolar(int x, int y){
 	struct PolarCoordinates polarcoords; 
 	
 	//Abstand zum Ursprung im Kartesischen Koordinatensystem
