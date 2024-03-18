@@ -43,7 +43,8 @@ struct player_score {
 	int fortytons;
 	int eightytons;
 };
-int coordsToPolar(struct PolarCoordinates *c);
+
+int coordsToPoints(struct PolarCoordinates *c);
 enum dartboard {DARTBOARD_SIZE = 150}; //der Radius der Dartscheibe
 
 
@@ -51,9 +52,11 @@ enum dartboard {DARTBOARD_SIZE = 150}; //der Radius der Dartscheibe
 int start_game(void);
 int players_turn(struct player_score *player, int *first_throw, int *second_throw, int *third_throw);
 
-
+//kartToPolar 
+struct PolarCoordinates kartToPolar(float x, float y);
 //Struct für die kartTopolar Funktion
 struct PolarCoordinates{
 	float angle; 
-	float distance; 
+	float distance;
+ 
 };
