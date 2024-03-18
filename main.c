@@ -24,9 +24,11 @@ int main(void)
     
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface, &renderer, &texture);
+	
+	printf("create Window\n");	
 
     renderer = SDL_CreateRenderer(window,-1, SDL_RENDERER_PRESENTVSYNC);
-
+	printf("renderer\n");
     
     
     coords = aim(renderer, SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -36,9 +38,13 @@ int main(void)
     
     //Destroy window
     SDL_DestroyWindow(window);
+	
+	printf("window destroyed\n");   
 
     //Quit SDL subsystems
     SDL_Quit();
+
+    	printf("sdl quitted\n");
 
     return 0;
 }
