@@ -22,19 +22,8 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
 
         else
         {
-            SDL_UpdateWindowSurface(*window);
-            //Get window surface
-            *screenSurface = SDL_GetWindowSurface(*window);
-
-            //Fill the surface white
-            SDL_FillRect(*screenSurface, NULL, SDL_MapRGB( (*screenSurface)->format, 0xA9, 0xA9, 0xA9) ); //Fenster wird grau gefärbt. Der Hexadezimalcode wurde ergoogelt.
-            
+            *renderer = SDL_CreateRenderer(*window,-1, SDL_RENDERER_PRESENTVSYNC);
             //Update the surface
-            
-
-
-            
-
             int flags = IMG_INIT_PNG | IMG_INIT_JPG;
             if ((IMG_Init(flags) != flags)) {
                 SDL_Log(
@@ -42,27 +31,15 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
                 IMG_GetError());
             }
 
-            SDL_Surface *img = IMG_Load("dartboard-23938_960_720.png");
-            if (img == NULL) {
-                SDL_Log("Bild konnte nicht geladen werden! SDL_image Error: %s\n",
-                IMG_GetError());
+            *texture = IMG_LoadTexture(*renderer, "dartboard-23938_960_720.png");
+            if(texture == NULL){
+                printf("%s", SDL_GetError());
             }
-
-            if (SDL_BlitScaled(img, NULL, *screenSurface, NULL) != 0) {
-                SDL_Log("Bild konnte nicht kopiert werden! SDL_Error Error: %s\n",
-                SDL_GetError());
-            } 
-            *texture = SDL_CreateTextureFromSurface(*renderer, *screenSurface);
-            SDL_FreeSurface(img);
-
-            SDL_UpdateWindowSurface(*window);
-        
-            
         }
     }
 }
 //Funktion zum Zielen
-struct coord aim(SDL_Renderer *renderer, int SCREEN_WIDTH, int SCREEN_HEIGHT){
+struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH, int SCREEN_HEIGHT){
     struct coord coords;
 
     const int FPS = 60;
@@ -99,7 +76,7 @@ struct coord aim(SDL_Renderer *renderer, int SCREEN_WIDTH, int SCREEN_HEIGHT){
         oscillate(&rect1, 0, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
         SDL_RenderClear(renderer);
-
+        SDL_RenderCopy(renderer, texture, NULL, NULL );
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         SDL_RenderFillRect(renderer, &rect1);
         SDL_RenderPresent(renderer);
@@ -131,7 +108,7 @@ struct coord aim(SDL_Renderer *renderer, int SCREEN_WIDTH, int SCREEN_HEIGHT){
         oscillate(&rect2, 1, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 0);
         SDL_RenderClear(renderer);
-
+        SDL_RenderCopy(renderer, texture, NULL, NULL );
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         SDL_RenderFillRect(renderer, &rect1);
         SDL_RenderFillRect(renderer, &rect2);
