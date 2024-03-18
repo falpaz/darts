@@ -1,6 +1,6 @@
 #include "darts.h"
 
-const int DARTBOARD_SIZE = 210;
+const int DARTBOARD_SIZE = 220;
 
 
 	
