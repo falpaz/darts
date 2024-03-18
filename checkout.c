@@ -5,11 +5,11 @@
 
 char* checkout (int rest, int darts);
 
-/*int main (int argc, char *argv[]) {
-    if (argc != 3) return 1;
-    printf("%s \n", checkout(atoi(argv[1]), atoi(argv[2])));
-}*/
-
+/*
+Per Angabe des Restscores und der Anzahl an verbelibenden Darts wird der Weg zum Checkout berechnet.
+Der Weg wird als String zurückgegeben, damit dieser im Bildschirm eingefügt werden kann.
+Der Gedanke beim Code war: "Stumpf ist Trumpf".
+*/
 char* checkout (int rest, int darts) {
     if (rest == 2) return ("D1");
     if (rest == 3 && darts > 1) return("S1 - D1");
