@@ -1,7 +1,7 @@
 //Using SDL and standard IO
 #include "darts.h"
 
-const int move_speed = 1;
+const int move_speed = 4;
 
 //Function for creating window
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture){
@@ -112,22 +112,22 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
             case 1:
                 if(rect->x >= (SCREEN_WIDTH-rect->w)){
                     //am rechten Rand? => drehe richtung um, sonst bewege weiter
-                    *direction = -1;
-                    rect->x -= 1;
+                    *direction = -move_speed;
+                    rect->x -= move_speed ;
                 }
                 else{
-                    rect->x += 1;
+                    rect->x += move_speed ;
                     
                 }
                 break;
             case -1:
                 if(rect->x <= 0){
                     //am linken Rand? => drehe richtung um, sonst bewege weiter
-                    *direction = 1;
-                    rect->x += 1;
+                    *direction = move_speed ;
+                    rect->x += move_speed ;
                 }
                 else{
-                    rect->x -= 1;
+                    rect->x -= move_speed ;
                 }
                 break;
         }
@@ -137,21 +137,21 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
             case 1:
                 //am unteren rand? drehe richtung um, sonst bewege weiter
                 if(rect->y >= (SCREEN_HEIGHT-rect->h)){
-                    *direction = -1;
-                    rect->y -= 1; 
+                    *direction = -move_speed ;
+                    rect->y -= move_speed ; 
                 }
                 else{
-                    rect->y += 1;
+                    rect->y += move_speed ;
                 }
                 break;
             case -1:
                 //am oberen rand? drehe richtung um, sonst bewege weiter
                 if(rect->y <= rect->h){
-                    *direction = 1;
-                    rect->y += 1;
+                    *direction = move_speed ;
+                    rect->y += move_speed ;
                 }
                 else{
-                    rect->y -= 1;
+                    rect->y -= move_speed ;
                 }
                 break;
         }
