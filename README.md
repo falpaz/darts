@@ -19,3 +19,16 @@ kompilieren: `cc -o sdlTestWindow -Wall sdlTestWindow.c -lSDL2`
 
 ![konzept](konzept.jpg "konzept")
 
+
+## Projektaufbau
+
+graph TB
+    subgraph "main.c"
+    main --> test
+
+    subgraph "window.c"
+    
+    subgraph "score.c"
+
+    subgraph "karToPolar"    
+end
