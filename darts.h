@@ -53,7 +53,7 @@ int start_game(void);
 int players_turn(struct player_score *player, int *first_throw, int *second_throw, int *third_throw);
 
 //kartToPolar 
-struct PolarCoordinates kartToPolar(float x, float y);
+struct PolarCoordinates kartToPolar(int x, int y);
 //Struct für die kartTopolar Funktion
 struct PolarCoordinates{
 	float angle; 
