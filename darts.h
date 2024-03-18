@@ -15,7 +15,7 @@
 
 //main.c
 int main(void);
-
+enum screen {SCREEN_WIDTH = 640, SCREEN_HEIGHT = 480};
 
 
 //window.c
