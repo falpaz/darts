@@ -23,9 +23,6 @@ int main(void)
     SDL_Event event;
     
     coords = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
-    for(;;){
-        SDL_PollEvent(&event);
-    }
     
     
     //Destroy window
