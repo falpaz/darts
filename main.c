@@ -10,6 +10,8 @@ const int SCREEN_HEIGHT = 480;
 
 int main(void)
 {
+
+printf("start\n");
     
 
     //The window we'll be rendering to
@@ -21,7 +23,7 @@ int main(void)
     struct coord coords;
     
 
-    
+ printf("create window...\n");    
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface, &renderer, &texture);
 	
