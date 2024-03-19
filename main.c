@@ -13,16 +13,18 @@ int main(void)
     //The surface contained by the window
     SDL_Surface* surface;
     SDL_Texture* texture;
-    struct coord coords;
+ //   struct coord coords;
  
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface, &renderer, &texture);
 	
 
     
-    SDL_Event event;
+  
+
+    start_game(renderer, texture);
     
-    coords = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
+    /*coords = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
     printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
     absToRelCoords(&coords);
     printf("Relativ zum Bullseye: %d %d\n", coords.x, coords.y);
@@ -39,7 +41,7 @@ int main(void)
         }
         delay();
     }
-
+*/
 
     return 0;
 }
