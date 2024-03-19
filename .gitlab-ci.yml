@@ -3,8 +3,8 @@ image: gcc
 build:
   stage: build
   script:
-    - sudo apt update
-    - sudo apt-get install libsdl2-dev
+    - apt update
+    - apt-get install libsdl2-dev
     - make
   artifacts:
     paths:
