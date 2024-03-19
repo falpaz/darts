@@ -53,8 +53,8 @@ int coordsToPoints(struct PolarCoordinates *c){
 	float sb = db +  DARTBOARD_SIZE / 15;
 	float little = sb + DARTBOARD_SIZE / 2;
 	float triple = little + DARTBOARD_SIZE / 18;
-	float big = triple + DARTBOARD_SIZE / 3;
-	float d_double = big + DARTBOARD_SIZE /18; 
+	float big = triple + (DARTBOARD_SIZE / 3)-2; //kleine korrektur
+	float d_double = big + (DARTBOARD_SIZE /18)+2; 
 
 	printf("db: %f	sb: %f	little: %f 	triple: %f 	big: %f	double: %f\n"
 		,db, sb, little, triple, big, d_double);
