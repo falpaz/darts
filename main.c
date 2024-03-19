@@ -2,7 +2,7 @@
 #include "darts.h"
 
 
-
+TTF_Font *font;
 
 int main(void)
 {

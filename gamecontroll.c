@@ -1,11 +1,14 @@
 #include "darts.h"
 
+struct player_score* player1;
+struct player_score* player2; 
+
 int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
   
 
-	struct player_score *player1 = new_player(); 
-	struct player_score *player2 = new_player();
+	player1 = new_player(); 
+	player2 = new_player();
 
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
 		

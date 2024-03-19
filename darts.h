@@ -17,7 +17,7 @@
 //main.c
 int main(void);
 enum screen {SCREEN_WIDTH = 720, SCREEN_HEIGHT = 720};
-
+extern TTF_Font *font;
 
 //window.c
 struct coord{
@@ -46,6 +46,8 @@ int absToRelCoords(struct coord *c);
 enum points {POINTS_NEEDED = 501};
 
 struct player_score *new_player(void);
+extern struct player_score* player1;
+extern struct player_score* player2; 
 int tell_score(struct player_score *player);
 int update_score(struct player_score *player, int first_throw, int second_throw, int third_throw);
 struct player_score {

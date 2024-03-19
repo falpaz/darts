@@ -2,6 +2,9 @@
 #include "darts.h"
 
 const int move_speed = 5;
+struct player_score* player1;
+struct player_score* player2; 
+TTF_Font *font;
 
 //Function for creating window
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture){
@@ -11,6 +14,10 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
         printf( "SDL could not initialize! SDL_Error: %s\n", SDL_GetError() );
     }
     if(TTF_Init() < 0) {
+        printf("%s\n", SDL_GetError());
+    }
+    font = TTF_OpenFont("ARCADECLASSIC.ttf", 72);
+    if(!font){
         printf("%s\n", SDL_GetError());
     }
     else
@@ -47,7 +54,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     
     SDL_Rect player1score = {.x=50, .y=50, .w=100, .h = 60};
     SDL_Rect player2score = {.x=440, .y=50, .w=100, .h = 60};
-    
+    char *score1 = malloc(sizeof(int));
+    char *score2 = malloc(sizeof(int));
 
     SDL_Event e;
     const int xBias = 3;
@@ -56,9 +64,12 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     int direction = 1;
     bool aiming = true;
     SDL_Rect dartscheibe = {.x = ((SCREEN_WIDTH-600)/2)+xBias, .y = ((SCREEN_HEIGHT-600)/2)+yBias, .w = 600+xBias, .h = 600+yBias};
-    SDL_Texture *player1scoreleft = writeToScreen(renderer, "Punktzahl1", 0, 0);
-    SDL_Texture *player2scoreleft = writeToScreen(renderer, "Punktzahl2", 0, 0);
+    //Zielbalken bewegt sich auf der horizontalen hin und her
     while(aiming){
+        sprintf(score1, "%d", player1->current_score);
+        sprintf(score2, "%d",player2->current_score);
+        SDL_Texture *player1scoreleft = writeToScreen(renderer, score1, 0, 0);
+        SDL_Texture *player2scoreleft = writeToScreen(renderer, score2, 0, 0);
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){
                 case SDL_QUIT:
@@ -70,6 +81,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
             }
         }
         delay();
+        //Rendering
         oscillate(&rect1, 0, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
         SDL_RenderClear(renderer);
@@ -85,6 +97,10 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     aiming = true;
     
     while(aiming){
+        sprintf(score1, "%d", player1->current_score);
+        sprintf(score2, "%d",player2->current_score);
+        SDL_Texture *player1scoreleft = writeToScreen(renderer, score1, 0, 0);
+        SDL_Texture *player2scoreleft = writeToScreen(renderer, score2, 0, 0);
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){
                 case SDL_QUIT:
@@ -196,10 +212,6 @@ void delay(void){
 
 SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *input, int x, int y){
     SDL_Color foreground = { 0, 0, 0 };
-    TTF_Font *font = TTF_OpenFont("ARCADECLASSIC.ttf", 72);
-    if(!font){
-        printf("%s\n", SDL_GetError());
-    }
     SDL_Surface* text_surf = TTF_RenderText_Solid(font, input, foreground);
 	SDL_Texture* text_texture = SDL_CreateTextureFromSurface(renderer, text_surf);
     return text_texture;
