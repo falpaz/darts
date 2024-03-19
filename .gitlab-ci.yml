@@ -4,8 +4,7 @@ build:
   stage: build
   script:
     - apt update
-    - apt-get install libsdl2-dev
-    - Y
+    - apt-get install libsdl2-dev --no-install-recommends --no-install-suggests -y 
     - make
   artifacts:
     paths:
