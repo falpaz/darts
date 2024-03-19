@@ -34,6 +34,6 @@ build:       # This job runs in the build stage, which runs first.
 test:
     stage: test
     script:
-    - echo "Testing"
-	  - ./main
-    - test -f "build/info.txt"
+      - echo "Testing"
+      - ./main
+      - test -f "build/info.txt"
