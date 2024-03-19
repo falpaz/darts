@@ -16,7 +16,7 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 		player1 -> current_score, player1 -> aufnahmen);
 
 		if (player1 -> current_score == 0){
-			printf("Player 1 won with %d Aufnahmen!. Congrats!!!", player1 -> aufnahmen );
+			printf("Player 1 won with %d Aufnahmen!. Congrats!!! \n", player1 -> aufnahmen );
 			return 0;
 		}
 
@@ -25,7 +25,7 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 		players_turn(player2, renderer, texture);
 		
 		if (player2 -> current_score == 0){
-                            printf("Player 2 won with %d Aufnahmen!. Congrats!!!", player2 -> aufnahmen );
+                            printf("Player 2 won with %d Aufnahmen!. Congrats!!! \n", player2 -> aufnahmen );
                             return 0;
                     }
 
