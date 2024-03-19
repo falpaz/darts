@@ -113,7 +113,7 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
             case 1:
                 if(rect->x >= (SCREEN_WIDTH-rect->w)){
                     //am rechten Rand? => drehe richtung um, sonst bewege weiter
-                    *direction = -move_speed;
+                    *direction = -1;
                     rect->x -= move_speed ;
                 }
                 else{
@@ -124,7 +124,7 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
             case -1:
                 if(rect->x <= 0){
                     //am linken Rand? => drehe richtung um, sonst bewege weiter
-                    *direction = move_speed ;
+                    *direction = 1 ;
                     rect->x += move_speed ;
                 }
                 else{
@@ -138,7 +138,7 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
             case 1:
                 //am unteren rand? drehe richtung um, sonst bewege weiter
                 if(rect->y >= (SCREEN_HEIGHT-rect->h)){
-                    *direction = -move_speed ;
+                    *direction = -1 ;
                     rect->y -= move_speed ; 
                 }
                 else{
@@ -148,7 +148,7 @@ void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int S
             case -1:
                 //am oberen rand? drehe richtung um, sonst bewege weiter
                 if(rect->y <= rect->h){
-                    *direction = move_speed ;
+                    *direction = 1 ;
                     rect->y += move_speed ;
                 }
                 else{
