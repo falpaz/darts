@@ -104,7 +104,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         
         //Textur/Bild rendern
         SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
-        SDL_RenderCopy(renderer, text_texture, NULL, &player2score);
+        SDL_RenderCopy(renderer, player1scoreleft, NULL, &player1score);
+        SDL_RenderCopy(renderer, player2scoreleft, NULL, &player2score);
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         
         //Fadenkreuz malen
