@@ -9,21 +9,32 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
 		
-		printf("\n");	
+		printf("\nPlayer 1 turn: 	score: %d\n", player1 -> current_score);	
 		players_turn(player1, renderer, texture);
 
-		printf("Player 1\n	score: %d\naufnahmen: %d\n",
+		printf("\nPlayer 1 fished turn\n	score: %d\naufnahmen: %d\n",
 		player1 -> current_score, player1 -> aufnahmen);
+
+		if (player1 -> current_score == 0){
+			printf("Player 1 won with %d Aufnahmen!. Congrats!!!", player1 -> aufnahmen );
+			return 0;
+		}
+
+		printf("\nPlayer 2 turn: 		score: %d\n", player2 -> current_score);
 
 		players_turn(player2, renderer, texture);
 		
+		if (player2 -> current_score == 0){
+                            printf("Player 2 won with %d Aufnahmen!. Congrats!!!", player2 -> aufnahmen );
+                            return 0;
+                    }
 
 		printf("\n");
 
-		printf("Player 2\n      score: %d\naufnahmen: %d\n",
+		printf("\nPlayer 2 finished turn\n      score: %d\naufnahmen: %d\n",
                 player2 -> current_score, player2 -> aufnahmen);
 	}
-	return 0;
+	return 1;
 }
 
 int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
