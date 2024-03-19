@@ -90,6 +90,11 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
                 case SDL_QUIT:
                     exit(0);
                 case SDL_KEYDOWN:
+                    while(SDL_WaitEvent(&e)){
+                        if(e.type == SDL_KEYDOWN){
+                            break;
+                        }
+                    }
                     coords.y = rect2.y;
                     aiming = false;
                     break;
