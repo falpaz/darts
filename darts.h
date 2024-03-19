@@ -30,6 +30,7 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
 struct coord aim(SDL_Renderer *renderer, SDL_Texture *img, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 void delay(void);
+SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *text, int x, int y);
 
 //kartToPolar 
 struct PolarCoordinates kartToPolar(int x, int y);

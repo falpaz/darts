@@ -10,8 +10,10 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
     {
         printf( "SDL could not initialize! SDL_Error: %s\n", SDL_GetError() );
     }
-
-   else
+    if(TTF_Init() < 0) {
+        printf("%s\n", SDL_GetError());
+    }
+    else
     {
         //Create window
         *window = SDL_CreateWindow( "Darts", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_SHOWN );
@@ -175,4 +177,15 @@ void delay(void){
     {
         SDL_Delay(delay - time);
     }
+}
+
+SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *input, int x, int y){
+    SDL_Color foreground = { 0, 0, 0 };
+    TTF_Font *font = TTF_OpenFont("ARCADECLASSIC.ttf", 72);
+    if(!font){
+        printf("%s\n", SDL_GetError());
+    }
+    SDL_Surface* text_surf = TTF_RenderText_Solid(font, input, foreground);
+	SDL_Texture* text_texture = SDL_CreateTextureFromSurface(renderer, text_surf);
+    return text_texture;
 }

@@ -1,7 +1,7 @@
 CC=gcc
-CFLAGS= -Wall -Wextra -pedantic $(shell pkg-config --cflags sdl2 SDL2_image) 
+CFLAGS= -Wall -Wextra -pedantic $(shell pkg-config --cflags sdl2 SDL2_image SDL2_ttf) 
 CPFLAGS=-MMD -MF $*.d
-LDFLAGS=$(shell pkg-config --libs sdl2 SDL2_image) -lm
+LDFLAGS=$(shell pkg-config --libs sdl2 SDL2_image SDL2_ttf) -lm
 OBJS = main.o window.o score.o checkout.o kartTopolar.c
 
 all: main

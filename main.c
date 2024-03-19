@@ -14,7 +14,7 @@ int main(void)
     SDL_Surface* surface;
     SDL_Texture* texture;
     struct coord coords;
- 
+    
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface, &renderer, &texture);
 	
@@ -30,7 +30,6 @@ int main(void)
     printf("Polar %f %f\n", pols.angle, pols.distance);
     
     int points = coordsToPoints(&pols);
-    printf("%d\n", points);
     //Quit SDL subsystems
     for(;;){
         SDL_PollEvent(&event);
@@ -43,4 +42,5 @@ int main(void)
 
     return 0;
 }
+
 
