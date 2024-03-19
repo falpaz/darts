@@ -10,7 +10,7 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
 		
-		printf("\n\n");	
+		printf("\n");	
 		players_turn(player1, renderer, texture);
 
 		printf("Player 1\n	score: %d\naufnahmen: %d\n",
@@ -19,8 +19,10 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 		players_turn(player2, renderer, texture);
 		}
 
+		printf("\n");
+
 		printf("Player 2\n      score: %d\naufnahmen: %d\n",
-                player1 -> current_score, player1 -> aufnahmen);
+                player2 -> current_score, player2 -> aufnahmen);
 	
      
 		for(;;){
