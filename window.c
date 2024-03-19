@@ -45,7 +45,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     struct coord coords;
 
     
-    
+    SDL_Rect player1score = {.x=50, .y=50, .w=100, .h = 20};
+    SDL_Rect player2score = {.x=440, .y=50, .w=100, .h = 20};
     
 
     SDL_Event e;
@@ -55,6 +56,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     int direction = 1;
     bool aiming = true;
     SDL_Rect dartscheibe = {.x = ((SCREEN_WIDTH-600)/2)+xBias, .y = ((SCREEN_HEIGHT-600)/2)+yBias, .w = 600+xBias, .h = 600+yBias};
+    SDL_Texture *text_texture = writeToScreen(renderer, "Test", 0, 0);
     while(aiming){
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){
@@ -71,6 +73,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
         SDL_RenderClear(renderer);
         SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
+        SDL_RenderCopy(renderer, text_texture, NULL, &player1score);
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         SDL_RenderFillRect(renderer, &rect1);
         SDL_RenderPresent(renderer);
@@ -78,6 +81,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     SDL_Rect rect2 = {.x = 0, .y = 0, .w = SCREEN_WIDTH, .h = 2};
     direction = 1;
     aiming = true;
+    
     while(aiming){
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){
@@ -95,9 +99,12 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         //hintergrund
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 0);
         SDL_RenderClear(renderer);
+        
         //Textur/Bild rendern
         SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
+        SDL_RenderCopy(renderer, text_texture, NULL, &player2score);
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+        
         //Fadenkreuz malen
         SDL_RenderFillRect(renderer, &rect1);
         SDL_RenderFillRect(renderer, &rect2);
