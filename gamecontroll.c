@@ -2,7 +2,6 @@
 
 int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
-	SDL_Event event;
   
 
 	struct player_score *player1 = new_player(); 
@@ -65,6 +64,6 @@ int throw(SDL_Renderer *renderer, SDL_Texture *texture){
         int points = coordsToPoints(&pols);
         printf("%d\n", points);
 	
-
+	SDL_Delay(3000);
 	return points;
 }
