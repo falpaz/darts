@@ -60,16 +60,16 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 }
 
 int throw(SDL_Renderer *renderer, SDL_Texture *texture){
-
+	SDL_FlushEvent(SDL_KEYDOWN);
 	struct coord coords  = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
-        printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
-        absToRelCoords(&coords);
-        printf("Relativ zum Bullseye: %d %d\n", coords.x, coords.y);
-        struct PolarCoordinates pols = kartToPolar(coords.x, coords.y);
-        printf("Polar %f %f\n", pols.angle, pols.distance);
-    
-        int points = coordsToPoints(&pols);
-        printf("%d\n", points);
+	printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
+	absToRelCoords(&coords);
+	printf("Relativ zum Bullseye: %d %d\n", coords.x, coords.y);
+	struct PolarCoordinates pols = kartToPolar(coords.x, coords.y);
+	printf("Polar %f %f\n", pols.angle, pols.distance);
+
+	int points = coordsToPoints(&pols);
+	printf("%d\n", points);
 
 	SDL_Delay(3500);
 
