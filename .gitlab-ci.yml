@@ -5,6 +5,7 @@ build:
   script:
     - apt update
     - apt-get install libsdl2-dev
+    - Y
     - make
   artifacts:
     paths:
