@@ -11,5 +11,7 @@ main: $(OBJS) darts.h
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $<
+clean:
+	@$(RM) -v main *.o *.d
 
-.PHONY: all
+.PHONY: all clean
