@@ -9,7 +9,8 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 	struct player_score *player2 = new_player();
 
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
-	
+		
+		printf("\n\n");	
 		players_turn(player1, renderer, texture);
 
 		printf("Player 1\n	score: %d\naufnahmen: %d\n",
@@ -35,9 +36,9 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
 	int first_throw, second_throw, third_throw;
 	
-	first_throw = throw(player, renderer, texture); //muss noch implementiert werden
+	first_throw = throw(renderer, texture); //muss noch implementiert werden
 	if (player -> current_score > first_throw){
-		second_throw = throw(player, renderer, texture);
+		second_throw = throw(renderer, texture);
 	} else if (player -> current_score == first_throw){
 		return(update_score(player, first_throw, 0, 0));
 	} else {
@@ -46,7 +47,7 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 
 
 	if (player -> current_score > first_throw + second_throw){
-		third_throw = throw(player, renderer, texture);
+		third_throw = throw(renderer, texture);
 	} else if (player -> current_score == first_throw + second_throw){
 		return(update_score(player, first_throw, second_throw, 0));
 	} else return(tell_score(player));
@@ -58,7 +59,7 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 
 }
 
-int throw(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
+int throw(SDL_Renderer *renderer, SDL_Texture *texture){
 
 	struct coord coords  = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
         printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
@@ -70,7 +71,7 @@ int throw(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *text
         int points = coordsToPoints(&pols);
         printf("%d\n", points);
 
-	SDL_Delay(2000);
+	SDL_Delay(3500);
 
 	return points;
 }
