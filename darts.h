@@ -11,6 +11,7 @@
 #include <SDL_video.h>
 #include <unistd.h>
 #include <SDL_ttf.h>
+#include <SDL2_ttf.h>
 
 
 
