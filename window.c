@@ -1,7 +1,7 @@
 //Using SDL and standard IO
 #include "darts.h"
 
-const int move_speed = 3;
+const int move_speed = 5;
 
 //Function for creating window
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture){
