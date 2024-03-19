@@ -10,7 +10,7 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
 		
-		printf("\n\n");	
+		printf("\n");	
 		players_turn(player1, renderer, texture);
 
 		printf("Player 1\n	score: %d\naufnahmen: %d\n",
@@ -19,8 +19,10 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 		players_turn(player2, renderer, texture);
 		}
 
-		printf("Player 1\n      score: %d\naufnahmen: %d\n",
-                player1 -> current_score, player1 -> aufnahmen);
+		printf("\n");
+
+		printf("Player 2\n      score: %d\naufnahmen: %d\n",
+                player2 -> current_score, player2 -> aufnahmen);
 	
 	return 0;
 }
@@ -52,15 +54,17 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 }
 
 int throw(SDL_Renderer *renderer, SDL_Texture *texture){
-	struct coord coords  = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
-	printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
-	absToRelCoords(&coords);
-	printf("Relativ zum Bullseye: %d %d\n", coords.x, coords.y);
-	struct PolarCoordinates pols = kartToPolar(coords.x, coords.y);
-	printf("Polar %f %f\n", pols.angle, pols.distance);
 
-	int points = coordsToPoints(&pols);
-	printf("%d\n", points);
+	struct coord coords  = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
+        printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
+        absToRelCoords(&coords);
+        printf("Relativ zum Bullseye: %d %d\n", coords.x, coords.y);
+        struct PolarCoordinates pols = kartToPolar(coords.x, coords.y);
+        printf("Polar %f %f\n", pols.angle, pols.distance);
+    
+        int points = coordsToPoints(&pols);
+        printf("%d\n", points);
+	
 
 	return points;
 }
