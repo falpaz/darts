@@ -64,6 +64,6 @@ int throw(SDL_Renderer *renderer, SDL_Texture *texture){
         int points = coordsToPoints(&pols);
         printf("%d\n", points);
 	
-//	SDL_Delay(3000);
+	
 	return points;
 }
