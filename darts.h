@@ -62,6 +62,6 @@ int coordsToPoints(struct PolarCoordinates *c);
 
 //gamecontrol.c
 int start_game(SDL_Renderer *renderer, SDL_Texture *texture);
-int players_turn(struct player_score *player, int *first_throw, int *second_throw, int *third_throw, SDL_Renderer *renderer, SDL_Texture *texture);
+int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture);
 int throw(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture);
 

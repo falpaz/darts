@@ -9,13 +9,13 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 	struct player_score *player2 = new_player();
 
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
-		int first_throw = 0, second_throw = 0, third_throw = 0;
-		players_turn(player1, &first_throw, &second_throw, &third_throw, renderer, texture);
+	
+		players_turn(player1, renderer, texture);
 
 		printf("Player 1\n	score: %d\naufnahmen: %d\n",
 		player1 -> current_score, player1 -> aufnahmen);
 
-		players_turn(player2, &first_throw, &second_throw, &third_throw, renderer, texture);
+		players_turn(player2, renderer, texture);
 		}
 
 		printf("Player 1\n      score: %d\naufnahmen: %d\n",
@@ -32,10 +32,12 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 	return 0;
 }
 
-int players_turn(struct player_score *player, int *first_throw, int *second_throw, int *third_throw, SDL_Renderer *renderer, SDL_Texture *texture){
-	throw(player, first_throw, renderer, texture); //muss noch implementiert werden
-	if (current -> score > *first_throw){
-		throw(player, second_throw, renderer, texture);
+int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
+	int first_throw, second_throw, third_throw;
+	
+	first_throw = throw(player, renderer, texture); //muss noch implementiert werden
+	if (player -> current_score > first_throw){
+		second_throw = throw(player, renderer, texture);
 	} else if (player -> current_score == first_throw){
 		return(update_score(player, first_throw, 0, 0));
 	} else {
@@ -43,14 +45,14 @@ int players_turn(struct player_score *player, int *first_throw, int *second_thro
 	}
 
 
-	if (player -> current_score > *first_throw + *second_throw){
-		throw(player, third_throw, renderer texture);
+	if (player -> current_score > first_throw + second_throw){
+		third_throw = throw(player, renderer, texture);
 	} else if (player -> current_score == first_throw + second_throw){
 		return(update_score(player, first_throw, second_throw, 0));
 	} else return(tell_score(player));
 
 
-	if (player -> current_score >= *first_throw + *second_throw + *third_throw){
+	if (player -> current_score >= first_throw + second_throw + third_throw){
 		return(update_score(player, first_throw, second_throw, third_throw));
 	} else return(tell_score(player));
 
