@@ -16,13 +16,13 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 		player1 -> current_score, player1 -> aufnahmen);
 
 		players_turn(player2, renderer, texture);
-		}
+		
 
 		printf("\n");
 
 		printf("Player 2\n      score: %d\naufnahmen: %d\n",
                 player2 -> current_score, player2 -> aufnahmen);
-	
+	}
 	return 0;
 }
 
@@ -64,6 +64,6 @@ int throw(SDL_Renderer *renderer, SDL_Texture *texture){
         int points = coordsToPoints(&pols);
         printf("%d\n", points);
 	
-	SDL_Delay(3000);
+//	SDL_Delay(3000);
 	return points;
 }
