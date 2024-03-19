@@ -22,14 +22,6 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 		printf("Player 1\n      score: %d\naufnahmen: %d\n",
                 player1 -> current_score, player1 -> aufnahmen);
 	
-     
-		for(;;){
-	           SDL_PollEvent(&event);
-        	    if(event.type == SDL_QUIT){
-                	break;
-           		 }
-           		 delay();
-        	}
 	return 0;
 }
 
@@ -60,7 +52,6 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 }
 
 int throw(SDL_Renderer *renderer, SDL_Texture *texture){
-	SDL_FlushEvent(SDL_KEYDOWN);
 	struct coord coords  = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
 	printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
 	absToRelCoords(&coords);
@@ -70,8 +61,6 @@ int throw(SDL_Renderer *renderer, SDL_Texture *texture){
 
 	int points = coordsToPoints(&pols);
 	printf("%d\n", points);
-
-	SDL_Delay(3500);
 
 	return points;
 }
