@@ -25,12 +25,12 @@ struct player_score *new_player(void){
 int tell_score(struct player_score *player){ return(player -> current_score); }
 
 
-int update_score(struct player_score *player, int first_throw, int second_throw, int third_throw){
+int update_score(bool *doubleout, struct player_score *player, int first_throw, int second_throw, int third_throw){
 	if (player -> current_score > (first_throw + second_throw + third_throw) + 1){ //Der Spieler bekommt die Punkte nur zugeschrieben, wenn er sich nicht überworfen hat.
 		player -> current_score -= (first_throw + second_throw + third_throw);		
 	}
 
-	if ((player -> current_score == (first_throw + second_throw + third_throw)) && (doubleout == true)){ //Der Spieler kann das Spiel nur beenden, wenn der letzte Dart im Double ist.
+	if ((player -> current_score == (first_throw + second_throw + third_throw)) && (*doubleout == true)){ //Der Spieler kann das Spiel nur beenden, wenn der letzte Dart im Double ist.
 		player -> current_score -= (first_throw + second_throw + third_throw);		
 	}
 
@@ -45,10 +45,11 @@ int update_score(struct player_score *player, int first_throw, int second_throw,
 }
 
 
-int coordsToPoints(struct PolarCoordinates *c){
+int coordsToPoints(bool *doubleout, struct PolarCoordinates *c){
 	int segmentPoints;
 	float angle = c -> angle;
 	float distance = c -> distance;
+	
 
 	//distance += 0.275 * distance;  // korrektur für ungenauigkeit der Scheibe
 	//printf("manipulierte Distance: %lf\n", distance);
@@ -87,22 +88,22 @@ int coordsToPoints(struct PolarCoordinates *c){
 	else segmentPoints = 6;
 
 	if (distance < db) {
-		doubleout = true;
+		*doubleout = true;
 		return 50; }
 	else if (distance < sb) {
-		doubleout = false;
+		*doubleout = false;
 		return 25; }
 	else if (distance < little) {
-		doubleout = false;
+		*doubleout = false;
 		return(segmentPoints); }
 	else if (distance < triple) {
-		doubleout = false;	
+		*doubleout = false;	
 		return(segmentPoints * 3); }
 	else if (distance < big) {
-		doubleout = false; 
+		*doubleout = false; 
 		return(segmentPoints); }
 	else if (distance < d_double){
-		doubleout = true;
+		*doubleout = true;
 		return(segmentPoints * 2); } 
 	else return 0;
 

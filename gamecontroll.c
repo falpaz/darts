@@ -41,31 +41,33 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
 int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
 	int first_throw, second_throw, third_throw;
+	bool doubleout; 
 	
-	first_throw = throw(renderer, texture); //muss noch implementiert werden
+		
+	first_throw = throw(&doubleout, renderer, texture); //muss noch implementiert werden
 	if (player -> current_score > first_throw){
-		second_throw = throw(renderer, texture);
+		second_throw = throw(&doubleout, renderer, texture);
 	} else if (player -> current_score == first_throw){
-		return(update_score(player, first_throw, 0, 0));
+		return(update_score(&doubleout, player, first_throw, 0, 0));
 	} else {
 		return(tell_score(player));
 	}
 
 
 	if (player -> current_score > first_throw + second_throw){
-		third_throw = throw(renderer, texture);
+		third_throw = throw(&doubleout, renderer, texture);
 	} else if (player -> current_score == first_throw + second_throw){
-		return(update_score(player, first_throw, second_throw, 0));
+		return(update_score(&doubleout, player, first_throw, second_throw, 0));
 	} else return(tell_score(player));
 
 
 	if (player -> current_score >= first_throw + second_throw + third_throw){
-		return(update_score(player, first_throw, second_throw, third_throw));
+		return(update_score(&doubleout, player, first_throw, second_throw, third_throw));
 	} else return(tell_score(player));
 
 }
 
-int throw(SDL_Renderer *renderer, SDL_Texture *texture){
+int throw(bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture){
 
 	struct coord coords  = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
         printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
@@ -74,7 +76,7 @@ int throw(SDL_Renderer *renderer, SDL_Texture *texture){
         struct PolarCoordinates pols = kartToPolar(coords.x, coords.y);
         printf("Polar %f %f\n", pols.angle, pols.distance);
     
-        int points = coordsToPoints(&pols);
+        int points = coordsToPoints(doubleout, &pols);
         printf("%d\n", points);
 	
 	

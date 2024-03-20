@@ -49,7 +49,7 @@ struct player_score *new_player(void);
 extern struct player_score* player1;
 extern struct player_score* player2; 
 int tell_score(struct player_score *player);
-int update_score(struct player_score *player, int first_throw, int second_throw, int third_throw);
+int update_score(bool *doubleout, struct player_score *player, int first_throw, int second_throw, int third_throw);
 struct player_score {
 	int aufnahmen;
 	int current_score;
@@ -59,15 +59,15 @@ struct player_score {
 	int eightytons;
 };
 
-int coordsToPoints(struct PolarCoordinates *c);
+int coordsToPoints(bool *doubleout, struct PolarCoordinates *c);
  //der Radius der Dartscheibe
 
 
 //gamecontrol.c
 int start_game(SDL_Renderer *renderer, SDL_Texture *texture);
 int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture);
-int throw(SDL_Renderer *renderer, SDL_Texture *texture);
+int throw(bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture);
 
-//DoubleOutVariable
-extern bool doubleout = false;
+
+
 
