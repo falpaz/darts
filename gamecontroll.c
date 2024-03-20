@@ -2,13 +2,13 @@
 
 
 
-int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
+int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture){
 
   
 
 	player1 = new_player(); 
 	player2 = new_player();
-
+	startScreen(window, renderer);
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
 		
 		

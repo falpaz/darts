@@ -17,12 +17,11 @@ int main(void)
  
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface, &renderer, &texture);
-	startScreen(window, renderer);
 
     
   
 
-    start_game(renderer, texture);
+    start_game(window, renderer, texture);
     TTF_CloseFont(font);
     SDL_DestroyWindow(window);
     SDL_Quit();

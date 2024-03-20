@@ -20,8 +20,7 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
     if(!font){
         printf("%s\n", SDL_GetError());
     }
-    else
-    {
+    else{
         //Create window
         *window = SDL_CreateWindow( "Darts", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_SHOWN );
         if( *window == NULL )
@@ -76,17 +75,20 @@ void startScreen(SDL_Window *window, SDL_Renderer *renderer){
     }
     current_screen = true;
     top_field = writeToScreen(renderer, "Name      Spieler     1");
+    //Eingabe Name Spieler 1
     while(current_screen){
         bottom_field = writeToScreen(renderer, player1_name);
         while(SDL_PollEvent(&event) != 0){
             switch(event.type){
                 case SDL_QUIT:
                     exit(0);
-                case SDLK_RETURN:
-                    current_screen = false;
-                    break;
                 case SDL_TEXTINPUT:
                     strcat(player1_name, event.text.text);
+                    break;
+                case SDL_KEYDOWN:
+                    if(event.key.keysym.sym == SDLK_RETURN){
+                        current_screen = false;   
+                    }
                     break;
             }
         }
@@ -97,6 +99,34 @@ void startScreen(SDL_Window *window, SDL_Renderer *renderer){
         SDL_RenderPresent(renderer);
         delay();
     }
+    player1->name = player1_name;
+    //Eingabe Name Spieler 2
+    current_screen = true;
+    top_field = writeToScreen(renderer, "Name      Spieler     2");
+    while(current_screen){
+        bottom_field = writeToScreen(renderer, player2_name);
+        while(SDL_PollEvent(&event) != 0){
+            switch(event.type){
+                case SDL_QUIT:
+                    exit(0);
+                case SDL_TEXTINPUT:
+                    strcat(player2_name, event.text.text);
+                    break;
+                case SDL_KEYDOWN:
+                    if(event.key.keysym.sym == SDLK_RETURN){
+                        current_screen = false;   
+                    }
+                    break;
+            }
+        }
+        SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
+        SDL_RenderClear(renderer);
+        SDL_RenderCopy(renderer, top_field, NULL, &top_rect);
+        SDL_RenderCopy(renderer, bottom_field, NULL, &bottom_rect);
+        SDL_RenderPresent(renderer);
+        delay();
+    }
+    player2->name = player2_name;
 }
 //Funktion zum Zielen
 struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH, int SCREEN_HEIGHT){
@@ -117,8 +147,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     SDL_Rect dartscheibe = {.x = ((SCREEN_WIDTH-600)/2)+xBias, .y = ((SCREEN_HEIGHT-600)/2)+yBias, .w = 600+xBias, .h = 600+yBias};
     //Zielbalken bewegt sich auf der horizontalen hin und her
     while(aiming){
-        sprintf(score1, "Spieler 1   %d", player1->current_score);
-        sprintf(score2, "Spieler 2   %d",player2->current_score);
+        sprintf(score1, "%s   %d", player1->name, player1->current_score);
+        sprintf(score2, "%s   %d", player2->name, player2->current_score);
         SDL_Texture *player1scoreleft = writeToScreen(renderer, score1);
         SDL_Texture *player2scoreleft = writeToScreen(renderer, score2);
         while(SDL_PollEvent(&e) != 0){
