@@ -53,7 +53,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
 
     
     SDL_Rect player1score = {.x=50, .y=50, .w=100, .h = 60};
-    SDL_Rect player2score = {.x=440, .y=50, .w=100, .h = 60};
+    SDL_Rect player2score = {.x=(SCREEN_WIDTH-150), .y=50, .w=100, .h = 60};
     char *score1 = malloc(sizeof(int));
     char *score2 = malloc(sizeof(int));
 
