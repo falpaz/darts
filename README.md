@@ -20,7 +20,7 @@ kompilieren: `cc -o sdlTestWindow -Wall sdlTestWindow.c -lSDL2`
 ![konzept](konzept.jpg "konzept")
 
 
-## Projektaufbau
+## Externe Ressourcen
 
 ## Verwendete Dateien
 https://pixabay.com/de/vectors/dartscheibe-erholung-brett-spiele-23938/
