@@ -22,4 +22,7 @@ kompilieren: `cc -o sdlTestWindow -Wall sdlTestWindow.c -lSDL2`
 
 ## Projektaufbau
 
+## Verwendete Dateien
+https://pixabay.com/de/vectors/dartscheibe-erholung-brett-spiele-23938/
+
 
