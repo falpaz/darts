@@ -16,7 +16,7 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
     if(TTF_Init() < 0) {
         printf("%s\n", SDL_GetError());
     }
-    font = TTF_OpenFont("ARCADECLASSIC.ttf", 72);
+    font = TTF_OpenFont("arcadeclassic.ttf", 72);
     if(!font){
         printf("%s\n", SDL_GetError());
     }
