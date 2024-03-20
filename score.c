@@ -30,7 +30,7 @@ int update_score(struct player_score *player, int first_throw, int second_throw,
 		player -> current_score -= (first_throw + second_throw + third_throw);		
 	}
 
-	if ((player -> current_score == (first_throw + second_throw + third_throw)) && (doubleout == True)){ //Der Spieler kann das Spiel nur beenden, wenn der letzte Dart im Double ist.
+	if ((player -> current_score == (first_throw + second_throw + third_throw)) && (doubleout == true)){ //Der Spieler kann das Spiel nur beenden, wenn der letzte Dart im Double ist.
 		player -> current_score -= (first_throw + second_throw + third_throw);		
 	}
 
@@ -87,22 +87,22 @@ int coordsToPoints(struct PolarCoordinates *c){
 	else segmentPoints = 6;
 
 	if (distance < db) {
-		doubleout = True;
+		doubleout = true;
 		return 50; }
 	else if (distance < sb) {
-		doubleout = False;
+		doubleout = false;
 		return 25; }
 	else if (distance < little) {
-		doubleout = False;
+		doubleout = false;
 		return(segmentPoints); }
 	else if (distance < triple) {
-		doubleout = False;	
+		doubleout = false;	
 		return(segmentPoints * 3); }
 	else if (distance < big) {
-		doubleout = False; }
-		return(segmentPoints);
+		doubleout = false; 
+		return(segmentPoints); }
 	else if (distance < d_double){
-		doubleout = True;
+		doubleout = true;
 		return(segmentPoints * 2); } 
 	else return 0;
 
