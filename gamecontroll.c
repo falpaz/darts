@@ -11,6 +11,7 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
 		
+		
 		printf("\nPlayer 1 turn: 	score: %d\n", player1 -> current_score);	
 		players_turn(player1, renderer, texture);
 
@@ -42,11 +43,13 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
 	int first_throw, second_throw, third_throw;
 	bool doubleout; 
+
+	player -> darts = 3;
 	
 		
-	first_throw = throw(&doubleout, renderer, texture);
+	first_throw = throw(player, &doubleout, renderer, texture);
 	if (player -> current_score > first_throw){
-		second_throw = throw(&doubleout, renderer, texture);
+		second_throw = throw(player, &doubleout, renderer, texture);
 	} else if (player -> current_score == first_throw){
 		return(update_score(&doubleout, player, first_throw, 0, 0));
 	} else {
@@ -55,7 +58,7 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 
 
 	if (player -> current_score > first_throw + second_throw){
-		third_throw = throw(&doubleout, renderer, texture);
+		third_throw = throw(player, &doubleout, renderer, texture);
 	} else if (player -> current_score == first_throw + second_throw){
 		return(update_score(&doubleout, player, first_throw, second_throw, 0));
 	} else return(tell_score(player));
@@ -67,7 +70,7 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 
 }
 
-int throw(bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture){
+int throw(struct player_score *player, bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture){
 
 	struct coord coords  = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
         printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
@@ -79,6 +82,7 @@ int throw(bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture){
         int points = coordsToPoints(doubleout, &pols);
         printf("%d\n", points);
 	
-	
+
+		player -> darts --;
 	return points;
 }

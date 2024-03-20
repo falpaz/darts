@@ -19,6 +19,7 @@ struct player_score *new_player(void){
 	player -> tons = 0;
 	player -> fortytons = 0;
 	player -> eightytons = 0;
+	player -> darts = 3;
 	return player;
 }
 

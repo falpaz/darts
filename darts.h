@@ -58,6 +58,7 @@ struct player_score {
 	int tons;
 	int fortytons;
 	int eightytons;
+	int darts;
 };
 
 int coordsToPoints(bool *doubleout, struct PolarCoordinates *c);
@@ -67,7 +68,7 @@ int coordsToPoints(bool *doubleout, struct PolarCoordinates *c);
 //gamecontrol.c
 int start_game(SDL_Renderer *renderer, SDL_Texture *texture);
 int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture);
-int throw(bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture);
+int throw(struct player_score *player, bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture);
 
 
 
