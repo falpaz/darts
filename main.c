@@ -17,7 +17,7 @@ int main(void)
  
 
     createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface, &renderer, &texture);
-	
+	startScreen(window, renderer);
 
     
   
