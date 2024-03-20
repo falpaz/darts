@@ -22,7 +22,7 @@ kompilieren: `cc -o sdlTestWindow -Wall sdlTestWindow.c -lSDL2`
 
 ## Externe Ressourcen
 
-# Verwendete Dateien
+### Verwendete Dateien
 <a href="https://pixabay.com/de/vectors/dartscheibe-erholung-brett-spiele-23938/">Bild der Dartscheibe<a>
 
 <a href = "https://www.1001fonts.com/arcadeclassic-font.html">Benutzte Schrift<a>
