@@ -180,7 +180,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     
     while(aiming){
         sprintf(score1, "%s   %d", player1->name, player1->current_score);
-        sprintf(score2, "%s   %d", player2->name,player2->current_score);g
+        sprintf(score2, "%s   %d", player2->name,player2->current_score);
         SDL_Texture *player1scoreleft = writeToScreen(renderer, score1);
         SDL_Texture *player2scoreleft = writeToScreen(renderer, score2);
         while(SDL_PollEvent(&e) != 0){
