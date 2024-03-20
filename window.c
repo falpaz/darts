@@ -54,6 +54,8 @@ void startScreen(SDL_Window *window, SDL_Renderer *renderer){
     SDL_Texture *bottom_field = writeToScreen(renderer, "Press       Any     Key     To      Continue");
     char *player1_name = malloc(sizeof(int));
     char *player2_name = malloc(sizeof(int));
+    player1_name = "";
+    player2_name = "";
     bool current_screen = true;
     size_t name_len;
     while(current_screen){
@@ -137,8 +139,6 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     SDL_Rect player2score = {.x=(SCREEN_WIDTH-170), .y=50, .w=120, .h = 60};
     char *score1 = malloc(sizeof(int));
     char *score2 = malloc(sizeof(int));
-    score1 = NULL;
-    score2 = NULL;
     SDL_Event e;
     const int xBias = 3;
 	const int yBias =  3; //korrektion der Dartscheibe
