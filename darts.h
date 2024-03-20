@@ -68,3 +68,6 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture);
 int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture);
 int throw(SDL_Renderer *renderer, SDL_Texture *texture);
 
+//DoubleOutVariable
+extern bool doubleout = false;
+

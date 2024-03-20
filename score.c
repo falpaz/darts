@@ -26,7 +26,11 @@ int tell_score(struct player_score *player){ return(player -> current_score); }
 
 
 int update_score(struct player_score *player, int first_throw, int second_throw, int third_throw){
-	if (player -> current_score >= (first_throw + second_throw + third_throw)){ //Der Spieler bekommt die Punkte nur zugeschrieben, wenn er sich nicht überworfen hat.
+	if (player -> current_score > (first_throw + second_throw + third_throw) + 1){ //Der Spieler bekommt die Punkte nur zugeschrieben, wenn er sich nicht überworfen hat.
+		player -> current_score -= (first_throw + second_throw + third_throw);		
+	}
+
+	if ((player -> current_score == (first_throw + second_throw + third_throw)) && (doubleout == True)){ //Der Spieler kann das Spiel nur beenden, wenn der letzte Dart im Double ist.
 		player -> current_score -= (first_throw + second_throw + third_throw);		
 	}
 
@@ -82,12 +86,24 @@ int coordsToPoints(struct PolarCoordinates *c){
 	else if(angle < 351) segmentPoints= 10; 
 	else segmentPoints = 6;
 
-	if (distance < db) return 50;
-	else if (distance < sb) return 25;
-	else if (distance < little) return(segmentPoints);
-	else if (distance < triple) return(segmentPoints * 3);
-	else if (distance < big) return(segmentPoints);
-	else if (distance < d_double) return(segmentPoints * 2);
+	if (distance < db) {
+		doubleout = True;
+		return 50; }
+	else if (distance < sb) {
+		doubleout = False;
+		return 25; }
+	else if (distance < little) {
+		doubleout = False;
+		return(segmentPoints); }
+	else if (distance < triple) {
+		doubleout = False;	
+		return(segmentPoints * 3); }
+	else if (distance < big) {
+		doubleout = False; }
+		return(segmentPoints);
+	else if (distance < d_double){
+		doubleout = True;
+		return(segmentPoints * 2); } 
 	else return 0;
 
 
