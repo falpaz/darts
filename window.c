@@ -4,7 +4,7 @@
 const int move_speed = 5;
 struct player_score* player1;
 struct player_score* player2; 
-TTF_Font *font;
+
 
 //Function for creating window
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture){
