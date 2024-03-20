@@ -54,8 +54,8 @@ void startScreen(SDL_Window *window, SDL_Renderer *renderer){
     SDL_Texture *bottom_field = writeToScreen(renderer, "Press       Any     Key     To      Continue");
     char *player1_name = malloc(sizeof(int));
     char *player2_name = malloc(sizeof(int));
-    player1_name = "";
-    player2_name = "";
+    player1_name = NULL;
+    player2_name = NULL;
     bool current_screen = true;
     size_t name_len;
     while(current_screen){
