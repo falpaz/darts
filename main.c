@@ -23,25 +23,9 @@ int main(void)
   
 
     start_game(renderer, texture);
-    
-    /*coords = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
-    printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
-    absToRelCoords(&coords);
-    printf("Relativ zum Bullseye: %d %d\n", coords.x, coords.y);
-    struct PolarCoordinates pols = kartToPolar(coords.x, coords.y);
-    printf("Polar %f %f\n", pols.angle, pols.distance);
-    
-    int points = coordsToPoints(&pols);
-    //Quit SDL subsystems
-    for(;;){
-        SDL_PollEvent(&event);
-        if(event.type == SDL_QUIT){
-            break;
-        }
-        delay();
-    }
-*/
-
+    TTF_CloseFont(font);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
     return 0;
 }
 
