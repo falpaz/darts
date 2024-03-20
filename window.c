@@ -52,8 +52,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     struct coord coords;
 
     
-    SDL_Rect player1score = {.x=50, .y=50, .w=100, .h = 60};
-    SDL_Rect player2score = {.x=(SCREEN_WIDTH-150), .y=50, .w=100, .h = 60};
+    SDL_Rect player1score = {.x=50, .y=50, .w=120, .h = 60};
+    SDL_Rect player2score = {.x=(SCREEN_WIDTH-170), .y=50, .w=120, .h = 60};
     char *score1 = malloc(sizeof(int));
     char *score2 = malloc(sizeof(int));
 
@@ -66,8 +66,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     SDL_Rect dartscheibe = {.x = ((SCREEN_WIDTH-600)/2)+xBias, .y = ((SCREEN_HEIGHT-600)/2)+yBias, .w = 600+xBias, .h = 600+yBias};
     //Zielbalken bewegt sich auf der horizontalen hin und her
     while(aiming){
-        sprintf(score1, "%d", player1->current_score);
-        sprintf(score2, "%d",player2->current_score);
+        sprintf(score1, "Spieler 1   %d", player1->current_score);
+        sprintf(score2, "Spieler 2   %d",player2->current_score);
         SDL_Texture *player1scoreleft = writeToScreen(renderer, score1, 0, 0);
         SDL_Texture *player2scoreleft = writeToScreen(renderer, score2, 0, 0);
         while(SDL_PollEvent(&e) != 0){
@@ -97,8 +97,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     aiming = true;
     
     while(aiming){
-        sprintf(score1, "%d", player1->current_score);
-        sprintf(score2, "%d",player2->current_score);
+        sprintf(score1, "Spieler 1   %d", player1->current_score);
+        sprintf(score2, "Spieler 2   %d",player2->current_score);
         SDL_Texture *player1scoreleft = writeToScreen(renderer, score1, 0, 0);
         SDL_Texture *player2scoreleft = writeToScreen(renderer, score2, 0, 0);
         while(SDL_PollEvent(&e) != 0){

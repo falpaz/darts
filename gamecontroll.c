@@ -1,7 +1,6 @@
 #include "darts.h"
 
-struct player_score* player1;
-struct player_score* player2; 
+
 
 int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
