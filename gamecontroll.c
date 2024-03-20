@@ -44,7 +44,7 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 	bool doubleout; 
 	
 		
-	first_throw = throw(&doubleout, renderer, texture); //muss noch implementiert werden
+	first_throw = throw(&doubleout, renderer, texture);
 	if (player -> current_score > first_throw){
 		second_throw = throw(&doubleout, renderer, texture);
 	} else if (player -> current_score == first_throw){
