@@ -67,11 +67,15 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 		player -> current_score -= second_throw;
 		third_throw = throw(player, &doubleout, renderer, texture);
 	} else if (player -> current_score == second_throw){
+		if((first_throw + second_throw + third_throw) >= 100) player -> tons ++; //Hat der Spieler mindestens 100 Punkte geworfen, wird die Statistik dafür aktualisiert.
 		return(update_score(&doubleout, player, 0, second_throw, 0));
 	} else return(update_score(&doubleout, player, -(first_throw), 0, 0)); //Sollte man sich überwerfen, werden die vorherigen Würfe wieder aufaddiert.
 
 
 	if (player -> current_score >= third_throw){
+		if((first_throw + second_throw + third_throw) >= 100) player -> tons ++; //Hat der Spieler mindestens 100 Punkte geworfen, wird die Statistik dafür aktualisiert.
+		if((first_throw + second_throw + third_throw) >= 140) player -> fortytons ++; //Hat der Spieler mindestens 140 Punkte geworfen, wird die Statistik dafür aktualisiert.
+		if((first_throw + second_throw + third_throw) >= 180) player -> eightytons ++; //Hat der Spieler 180 Punkte geworfen, wird die Statistik dafür aktualisiert.
 		return(update_score(&doubleout, player, 0, 0, third_throw));
 	} else return(update_score(&doubleout, player, -(first_throw), -(second_throw), 0)); //Sollte man sich überwerfen, werden die vorherigen Würfe wieder aufaddiert.
 

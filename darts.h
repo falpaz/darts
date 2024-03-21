@@ -33,7 +33,7 @@ int update_score(bool *doubleout, struct player_score *player, int first_throw, 
 struct player_score {
 	int aufnahmen;
 	int current_score;
-	float average;
+	int average;
 	int tons;
 	int fortytons;
 	int eightytons;

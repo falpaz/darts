@@ -340,19 +340,44 @@ SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *input){
 
 void endScreen(SDL_Renderer *renderer, struct player_score *player){
     SDL_Event event;
-    SDL_Rect top_rect = {.x=100, .y=160, .w=460, .h=200};
-    SDL_Rect bottom_rect = {.x=210, .y=350, .w=300, .h=100};
+    SDL_Rect top_rect = {.x=100, .y=20, .w=520, .h=200};
+    SDL_Rect Aufnahmenanzeige = {.x=210, .y=200, .w=300, .h=100};
+    SDL_Rect Averageanzeige = {.x=210, .y=300, .w=300, .h=100};
+    SDL_Rect Tonsanzeige = {.x=210, .y=400, .w=300, .h=100};
+    SDL_Rect Fortytonsanzeige = {.x=210, .y=500, .w=300, .h=100};
+    SDL_Rect Eightytonsanzeige = {.x=210, .y=600, .w=300, .h=100};
 
     char *winner = malloc(50 * sizeof(char));
     	if (winner == NULL) perror("Malloc");
 
-    char *aufnahmen = malloc(50 * sizeof(char));
-	if (aufnahmen == NULL) perror("Malloc");
+    char *aufnahmencount = malloc(50 * sizeof(char));
+	if (aufnahmencount == NULL) perror("Malloc");
+
+    char *averagecount = malloc(50 * sizeof(char));
+	if (averagecount == NULL) perror("Malloc");
+
+    char *tonscount = malloc(50 * sizeof(char));
+	if (tonscount == NULL) perror("Malloc");
+
+    char *fortytonscount = malloc(50 * sizeof(char));
+	if (fortytonscount == NULL) perror("Malloc");
+
+    char *eightytonscount = malloc(50 * sizeof(char));
+	if (eightytonscount == NULL) perror("Malloc");
 
     sprintf(winner, "%s hat gewonnen!", player->name);
-    sprintf(aufnahmen, "Mit %d Aufnahmen", player -> aufnahmen);
+    sprintf(aufnahmencount, "%d  Aufnahmen  %d", player1 -> aufnahmen, player2 -> aufnahmen);
+    sprintf(averagecount, "%d  Average  %d", player1 -> average, player2 -> average);
+    sprintf(tonscount, "%d  100  %d", player1 -> tons, player2 -> tons);
+    sprintf(fortytonscount, "%d  140  %d", player1 -> fortytons, player2 -> fortytons);
+    sprintf(eightytonscount, "%d  180  %d", player1 -> eightytons, player2 -> eightytons);
     SDL_Texture *top_field = writeToScreen(renderer, winner);
-    SDL_Texture *bottom_field = writeToScreen(renderer, aufnahmen);
+    SDL_Texture *bottom_field = writeToScreen(renderer, aufnahmencount);
+    SDL_Texture *average_field = writeToScreen(renderer, averagecount);
+    SDL_Texture *tons_field = writeToScreen(renderer, tonscount);
+    SDL_Texture *fortytons_field = writeToScreen(renderer, fortytonscount);
+    SDL_Texture *eightytons_field = writeToScreen(renderer, eightytonscount);
+    
 
     bool current_screen = true;
        while(current_screen){
@@ -368,7 +393,11 @@ void endScreen(SDL_Renderer *renderer, struct player_score *player){
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
         SDL_RenderClear(renderer);
         SDL_RenderCopy(renderer, top_field, NULL, &top_rect);
-        SDL_RenderCopy(renderer, bottom_field, NULL, &bottom_rect);
+        SDL_RenderCopy(renderer, bottom_field, NULL, &Aufnahmenanzeige);
+        SDL_RenderCopy(renderer, average_field, NULL, &Averageanzeige);
+        SDL_RenderCopy(renderer, tons_field, NULL, &Tonsanzeige);
+        SDL_RenderCopy(renderer, fortytons_field, NULL, &Fortytonsanzeige);
+        SDL_RenderCopy(renderer, eightytons_field, NULL, &Eightytonsanzeige);
         SDL_RenderPresent(renderer);
         delay();
     }
