@@ -23,7 +23,7 @@ extern TTF_Font *font;
 char* checkout (int rest, int darts);
 
 //score.c
-enum points {POINTS_NEEDED = 8}; //nur zum Arbeiten
+enum points {POINTS_NEEDED = 501}; //zum Arbeiten ggf. temporär herabsetzen
 
 struct player_score *new_player(void);
 extern struct player_score* player1;
