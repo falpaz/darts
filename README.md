@@ -34,4 +34,4 @@ Rest 50 -> DoppelBull ODER 18 & Dopppel 16
 
 ### Schwierigkeitsgrad
 
-Man kann einen Schwierigkeitsgrad zwischen 1 und 15 wählen und diesen einfach als Kommandozeilenargument übergeben. Wird kein Argument übergeben wird, ist der Standartmäßig auf 5 gesetzt.
+Man kann einen Schwierigkeitsgrad zwischen 1 und 15 wählen und diesen einfach als Kommandozeilenargument übergeben. Wird kein Argument übergeben wird, ist der Wert Standardmäßig auf 5 gesetzt.
