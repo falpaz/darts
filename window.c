@@ -404,4 +404,12 @@ void endScreen(SDL_Renderer *renderer, struct player_score *player){
         SDL_RenderPresent(renderer);
         delay();
     }
+
+    free(winner);
+    free(aufnahmencount);
+    free(averagecount);
+    free(tonscount);
+    free(fortytonscount);
+    free(eightytonscount);
+    
 }
