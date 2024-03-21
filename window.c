@@ -52,10 +52,12 @@ void startScreen(SDL_Window *window, SDL_Renderer *renderer){
     SDL_Rect bottom_rect = {.x=210, .y=350, .w=300, .h=100};
     SDL_Texture *top_field = writeToScreen(renderer, "Welcome     To      Darts!");
     SDL_Texture *bottom_field = writeToScreen(renderer, "Press       Any     Key     To      Continue");
-    char *player1_name = malloc(sizeof(int));
-    char *player2_name = malloc(sizeof(int));
-    player1_name = NULL;
-    player2_name = NULL;
+    char *player1_name = malloc(15 *sizeof(char));
+    char *player2_name = malloc(15 *sizeof(char));
+    //player1_name = NULL;
+    //player2_name = NULL;
+    player1_name[0] = '\0';
+    player2_name[0] = '\0';
     bool current_screen = true;
     size_t name_len;
     while(current_screen){
