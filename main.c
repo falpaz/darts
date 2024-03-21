@@ -20,7 +20,7 @@ int main(void)
     
   
 
-    start_game(window, renderer, texture);
+    start_game(renderer, texture);
     TTF_CloseFont(font);
     SDL_DestroyWindow(window);
     SDL_Quit();

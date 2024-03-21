@@ -2,7 +2,7 @@
 
 
 
-int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture){
+int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
   
 
