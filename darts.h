@@ -20,7 +20,7 @@ enum screen {SCREEN_WIDTH = 720, SCREEN_HEIGHT = 720};
 extern TTF_Font *font;
 
 //score.c
-enum points {POINTS_NEEDED = 101}; //nur zum Arbeiten
+enum points {POINTS_NEEDED = 8}; //nur zum Arbeiten
 
 struct player_score *new_player(void);
 extern struct player_score* player1;
