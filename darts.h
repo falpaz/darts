@@ -15,9 +15,10 @@
 
 
 //main.c
-int main(void);
+int main(int argc, char *argv[]);
 enum screen {SCREEN_WIDTH = 720, SCREEN_HEIGHT = 720};
 extern TTF_Font *font;
+
 
 // checkout
 char* checkout (int rest, int darts);
@@ -50,8 +51,8 @@ struct coord{
 
 void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Renderer** renderer, SDL_Texture** texture);
 void startScreen(SDL_Renderer *renderer);
-struct coord aim(SDL_Renderer *renderer, SDL_Texture *img, int SCREEN_WIDTH, int SCREEN_HEIGHT);
-void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+struct coord aim(int move_speed, SDL_Renderer *renderer, SDL_Texture *img, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+void oscillate(int move_speed, SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 void delay(void);
 SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *text);
 void endScreen(SDL_Renderer *renderer, struct player_score *player);
@@ -73,9 +74,9 @@ int coordsToPoints(bool *doubleout, struct PolarCoordinates *c);
 
 
 //gamecontrol.c
-int start_game(SDL_Renderer *renderer, SDL_Texture *texture);
-int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture);
-int throw(struct player_score *player, bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture);
+int start_game(int move_speed, SDL_Renderer *renderer, SDL_Texture *texture);
+int players_turn(int move_speed, struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture);
+int throw(int move_speed, struct player_score *player, bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture);
 
 
 

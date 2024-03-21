@@ -1,7 +1,7 @@
 //Using SDL and standard IO
 #include "darts.h"
 
-const int move_speed = 5;
+//const int move_speed = 5;
 struct player_score* player1;
 struct player_score* player2; 
 
@@ -132,7 +132,7 @@ void startScreen(SDL_Renderer *renderer){
     player2->name = player2_name;
 }
 //Funktion zum Zielen
-struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH, int SCREEN_HEIGHT){
+struct coord aim(int move_speed, SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH, int SCREEN_HEIGHT){
     struct coord coords;
 
     
@@ -187,7 +187,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         }
         delay();
         //Rendering
-        oscillate(&rect1, 0, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
+        oscillate(move_speed, &rect1, 0, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
         SDL_RenderClear(renderer);
         SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
@@ -235,7 +235,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         }
         delay();
         //bewege rechteck
-        oscillate(&rect2, 1, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
+        oscillate(move_speed, &rect2, 1, &direction, SCREEN_WIDTH, SCREEN_HEIGHT);
         //hintergrund
         SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 0);
         SDL_RenderClear(renderer);
@@ -261,7 +261,7 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
 //Hilfsfunktion fürs Zielen, lässt ein Rechteck zwischen den Rändern hin und her schweben
 //axis: 0 indiziert horizontale bewegung, 1 vertikale Bewegung
 //direction: 1 ist bewegung nach rechts bzw. unten, -1 bewegung nach links, bzw. oben
-void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT){
+void oscillate(int move_speed, SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT){
     if(axis == 0){
         switch(*direction){
             case 1:
@@ -348,7 +348,7 @@ void endScreen(SDL_Renderer *renderer, struct player_score *player){
     SDL_Rect Eightytonsanzeige = {.x=210, .y=600, .w=300, .h=100};
 
     char *winner = malloc(50 * sizeof(char));
-    	if (winner == NULL) perror("Malloc");
+    	if (winner == NULL) {perror("Malloc"); abort();}
 
     char *aufnahmencount = malloc(50 * sizeof(char));
 	if (aufnahmencount == NULL) perror("Malloc");
@@ -364,6 +364,7 @@ void endScreen(SDL_Renderer *renderer, struct player_score *player){
 
     char *eightytonscount = malloc(50 * sizeof(char));
 	if (eightytonscount == NULL) perror("Malloc");
+
 
     sprintf(winner, "%s hat gewonnen!", player->name);
     sprintf(aufnahmencount, "%d  Aufnahmen  %d", player1 -> aufnahmen, player2 -> aufnahmen);
@@ -387,6 +388,8 @@ void endScreen(SDL_Renderer *renderer, struct player_score *player){
                     exit(0);
                 case SDL_KEYDOWN:
                     current_screen = false;
+		    free(winner);
+		    free(aufnahmen);
                     break;
             }
         }
