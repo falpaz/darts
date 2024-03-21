@@ -9,6 +9,9 @@ int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture)
 	player1 = new_player(); 
 	player2 = new_player();
 	startScreen(window, renderer);
+	player1 -> darts = 0;
+	player2 -> darts = 0;
+
 	while ((player1 -> current_score != 0) && (player2 -> current_score != 0)){
 		
 		
@@ -20,7 +23,7 @@ int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture)
 
 		if (player1 -> current_score == 0){
 			printf("Player 1 won with %d Aufnahmen!. Congrats!!! \n", player1 -> aufnahmen );
-			endScreen(window, renderer);
+			endScreen(window, renderer, player1);
 			return 0;
 		}
 
@@ -30,7 +33,7 @@ int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture)
 		
 		if (player2 -> current_score == 0){
                             printf("Player 2 won with %d Aufnahmen!. Congrats!!! \n", player2 -> aufnahmen );
-                            endScreen(window, renderer);
+                            endScreen(window, renderer, player2);
 			    return 0;
                     }
 

@@ -19,30 +19,6 @@ int main(void);
 enum screen {SCREEN_WIDTH = 720, SCREEN_HEIGHT = 720};
 extern TTF_Font *font;
 
-//window.c
-struct coord{
-	int x;
-	int y;
-};
-
-
-void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture);
-void startScreen(SDL_Window *window, SDL_Renderer *renderer);
-struct coord aim(SDL_Renderer *renderer, SDL_Texture *img, int SCREEN_WIDTH, int SCREEN_HEIGHT);
-void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
-void delay(void);
-SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *text);
-
-//kartToPolar 
-struct PolarCoordinates kartToPolar(int x, int y);
-//Struct für die kartTopolar Funktion
-struct PolarCoordinates{
-	float angle; 
-	float distance;
- 
-};
-int absToRelCoords(struct coord *c);
-
 //score.c
 enum points {POINTS_NEEDED = 101}; //nur zum Arbeiten
 
@@ -61,6 +37,33 @@ struct player_score {
 	int darts;
 	char *name;
 };
+
+//window.c
+struct coord{
+	int x;
+	int y;
+};
+
+
+void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture);
+void startScreen(SDL_Window *window, SDL_Renderer *renderer);
+struct coord aim(SDL_Renderer *renderer, SDL_Texture *img, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
+void delay(void);
+SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *text);
+void endScreen(SDL_Window *window, SDL_Renderer *renderer, struct player_score *player);
+
+
+//kartToPolar 
+struct PolarCoordinates kartToPolar(int x, int y);
+//Struct für die kartTopolar Funktion
+struct PolarCoordinates{
+	float angle; 
+	float distance;
+ 
+};
+int absToRelCoords(struct coord *c);
+
 
 int coordsToPoints(bool *doubleout, struct PolarCoordinates *c);
  //der Radius der Dartscheibe
