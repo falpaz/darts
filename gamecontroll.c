@@ -2,7 +2,7 @@
 
 
 
-int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
+int start_game(int move_speed, SDL_Renderer *renderer, SDL_Texture *texture){
 
   
 
@@ -16,7 +16,7 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 		
 		
 		printf("\nPlayer 1 turn: 	score: %d\n", player1 -> current_score);	
-		players_turn(player1, renderer, texture);
+		players_turn(move_speed, player1, renderer, texture);
 
 		printf("\nPlayer 1 finished turn\n	SCORE: %d\naufnahmen: %d\n",
 		player1 -> current_score, player1 -> aufnahmen);
@@ -29,7 +29,7 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 
 		printf("\nPlayer 2 turn: 		score: %d\n", player2 -> current_score);
 
-		players_turn(player2, renderer, texture);
+		players_turn(move_speed, player2, renderer, texture);
 		
 		if (player2 -> current_score == 0){
                             printf("Player 2 won with %d Aufnahmen!. Congrats!!! \n", player2 -> aufnahmen );
@@ -45,17 +45,17 @@ int start_game(SDL_Renderer *renderer, SDL_Texture *texture){
 	return 1;
 }
 
-int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
+int players_turn(int move_speed, struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
 	int first_throw, second_throw, third_throw;
 	bool doubleout; 
 
 	player -> darts = 3;
 	
 		
-	first_throw = throw(player, &doubleout, renderer, texture);
+	first_throw = throw(move_speed, player, &doubleout, renderer, texture);
 	if (player -> current_score > first_throw + 1){
 		player -> current_score -= first_throw;
-		second_throw = throw(player, &doubleout, renderer, texture);
+		second_throw = throw(move_speed, player, &doubleout, renderer, texture);
 	} else if (player -> current_score == first_throw){
 		return(update_score(&doubleout, player, first_throw, 0, 0));
 	} else {
@@ -65,7 +65,7 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 
 	if (player -> current_score > second_throw + 1){
 		player -> current_score -= second_throw;
-		third_throw = throw(player, &doubleout, renderer, texture);
+		third_throw = throw(move_speed, player, &doubleout, renderer, texture);
 	} else if (player -> current_score == second_throw){
 		return(update_score(&doubleout, player, 0, second_throw, 0));
 	} else return(update_score(&doubleout, player, -(first_throw), 0, 0)); //Sollte man sich überwerfen, werden die vorherigen Würfe wieder aufaddiert.
@@ -77,9 +77,9 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 
 }
 
-int throw(struct player_score *player, bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture){
+int throw(int move_speed, struct player_score *player, bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture){
 
-	struct coord coords  = aim(renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
+	struct coord coords  = aim(move_speed, renderer, texture, SCREEN_WIDTH, SCREEN_HEIGHT);
         //printf("Absolute Koordinaten: %d %d\n", coords.x, coords.y);
         absToRelCoords(&coords);
         //printf("Relativ zum Bullseye: %d %d\n", coords.x, coords.y);

@@ -4,9 +4,19 @@
 
 TTF_Font *font;
 
-int main(void)
+
+int main(int argc, char *argv[])
 {
-    
+  int move_speed;
+
+  if (argc > 1) {
+	  move_speed = atoi(argv[1]);
+	} else {
+	  move_speed = 5;
+	}
+
+  if (move_speed > 14) move_speed = 15;
+		
     //The window we'll be rendering to
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -20,7 +30,7 @@ int main(void)
     
   
 
-    start_game(renderer, texture);
+    start_game(move_speed, renderer, texture);
     TTF_CloseFont(font);
     SDL_DestroyWindow(window);
     SDL_Quit();
