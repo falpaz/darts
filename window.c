@@ -59,7 +59,6 @@ void startScreen(SDL_Renderer *renderer){
     player1_name[0] = '\0';
     player2_name[0] = '\0';
     bool current_screen = true;
-    size_t name_len;
     while(current_screen){
         while(SDL_PollEvent(&event) != 0){
             switch(event.type){

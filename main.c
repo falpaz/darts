@@ -11,7 +11,6 @@ int main(void)
     SDL_Window *window;
     SDL_Renderer *renderer;
     //The surface contained by the window
-    SDL_Surface* surface;
     SDL_Texture* texture;
  //   struct coord coords;
  
