@@ -137,10 +137,14 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     struct coord coords;
 
     
-    SDL_Rect player1score = {.x=50, .y=50, .w=120, .h = 60};
-    SDL_Rect player2score = {.x=(SCREEN_WIDTH-170), .y=50, .w=120, .h = 60};
+    SDL_Rect player1score = {.x=40, .y=50, .w=120, .h = 60};
+    SDL_Rect player2score = {.x=(SCREEN_WIDTH-160), .y=50, .w=120, .h = 60};
+    SDL_Rect player1darts = {.x=40, .y=90, .w=120, .h = 60};
+    SDL_Rect player2darts = {.x=(SCREEN_WIDTH-160), .y=90, .w=120, .h = 60};
     char *score1 = malloc(sizeof(int));
     char *score2 = malloc(sizeof(int));
+    char *darts1 = malloc(sizeof(int));
+    char *darts2 = malloc(sizeof(int));
     SDL_Event e;
     const int xBias = 3;
 	const int yBias =  3; //korrektion der Dartscheibe
@@ -150,10 +154,14 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     SDL_Rect dartscheibe = {.x = ((SCREEN_WIDTH-600)/2)+xBias, .y = ((SCREEN_HEIGHT-600)/2)+yBias, .w = 600+xBias, .h = 600+yBias};
     //Zielbalken bewegt sich auf der horizontalen hin und her
     while(aiming){
+        sprintf(darts1, "Darts %d", player1->darts);
+        sprintf(darts2, "Darts %d", player2->darts);
         sprintf(score1, "%s   %d", player1->name, player1->current_score);
         sprintf(score2, "%s   %d", player2->name,player2->current_score);
         SDL_Texture *player1scoreleft = writeToScreen(renderer, score1);
         SDL_Texture *player2scoreleft = writeToScreen(renderer, score2);
+        SDL_Texture *player1dartsleft = writeToScreen(renderer, darts1);
+        SDL_Texture *player2dartsleft = writeToScreen(renderer, darts2);
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){
                 case SDL_QUIT:
@@ -172,6 +180,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
         SDL_RenderCopy(renderer, player1scoreleft, NULL, &player1score);
         SDL_RenderCopy(renderer, player2scoreleft, NULL, &player2score);
+        SDL_RenderCopy(renderer, player1dartsleft, NULL, &player1darts);
+        SDL_RenderCopy(renderer, player2dartsleft, NULL, &player2darts);
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         SDL_RenderFillRect(renderer, &rect1);
         SDL_RenderPresent(renderer);
@@ -181,10 +191,14 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     aiming = true;
     
     while(aiming){
+        sprintf(darts1, "Darts %d", player1->darts);
+        sprintf(darts2, "Darts %d", player2->darts);
         sprintf(score1, "%s   %d", player1->name, player1->current_score);
         sprintf(score2, "%s   %d", player2->name,player2->current_score);
         SDL_Texture *player1scoreleft = writeToScreen(renderer, score1);
         SDL_Texture *player2scoreleft = writeToScreen(renderer, score2);
+        SDL_Texture *player1dartsleft = writeToScreen(renderer, darts1);
+        SDL_Texture *player2dartsleft = writeToScreen(renderer, darts2);
         while(SDL_PollEvent(&e) != 0){
             switch(e.type){
                 case SDL_QUIT:
@@ -211,6 +225,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
         SDL_RenderCopy(renderer, texture, NULL, &dartscheibe);
         SDL_RenderCopy(renderer, player1scoreleft, NULL, &player1score);
         SDL_RenderCopy(renderer, player2scoreleft, NULL, &player2score);
+        SDL_RenderCopy(renderer, player1dartsleft, NULL, &player1darts);
+        SDL_RenderCopy(renderer, player2dartsleft, NULL, &player2darts);
         SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
         
         //Fadenkreuz malen
