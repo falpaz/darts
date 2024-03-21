@@ -16,6 +16,7 @@ int main(int argc, char *argv[])
 	}
 
   if (move_speed > 14) move_speed = 15;
+  else if (move_speed < 1) move_speed = 1;
 		
     //The window we'll be rendering to
     SDL_Window *window;

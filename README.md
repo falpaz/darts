@@ -16,6 +16,8 @@ Paul, Moritz, Karl und Freddi
 
 ## Spielanleitung/Spieleinleitung
 
+### Spielprinzip
+
 Gruß sie und Hallo! 
 Herzlich Wilkommen zur unserem Dartsspiel!
 
@@ -29,3 +31,7 @@ Bsp:
 Rest 32 -> Doppel 16,
 Rest 31 -> 15 & Doppel 8 ODER 1 & Doppel 15,
 Rest 50 -> DoppelBull ODER 18 & Dopppel 16
+
+### Schwierigkeitsgrad
+
+Man kann einen Schwierigkeitsgrad zwischen 1 und 15 wählen und diesen einfach als Kommandozeilenargument übergeben. Wird kein Argument übergeben wird, ist der Standartmäßig auf 5 gesetzt.
