@@ -19,6 +19,9 @@ int main(void);
 enum screen {SCREEN_WIDTH = 720, SCREEN_HEIGHT = 720};
 extern TTF_Font *font;
 
+// checkout
+char* checkout (int rest, int darts);
+
 //score.c
 enum points {POINTS_NEEDED = 8}; //nur zum Arbeiten
 
