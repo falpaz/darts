@@ -46,7 +46,7 @@ int start_game(int move_speed, SDL_Renderer *renderer, SDL_Texture *texture){
 }
 
 int players_turn(int move_speed, struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture){
-	int first_throw, second_throw, third_throw;
+	int first_throw = 0, second_throw = 0, third_throw = 0;
 	bool doubleout; 
 
 	player -> darts = 3;

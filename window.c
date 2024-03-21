@@ -389,7 +389,7 @@ void endScreen(SDL_Renderer *renderer, struct player_score *player){
                 case SDL_KEYDOWN:
                     current_screen = false;
 		    free(winner);
-		    free(aufnahmen);
+		    free(aufnahmencount);
                     break;
             }
         }
