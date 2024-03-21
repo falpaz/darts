@@ -32,6 +32,8 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *img, int SCREEN_WIDTH, int
 void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 void delay(void);
 SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *text);
+//void endScreen(SDL_Window *window, SDL_Renderer *renderer, struct player_score *player);
+
 
 //kartToPolar 
 struct PolarCoordinates kartToPolar(int x, int y);
