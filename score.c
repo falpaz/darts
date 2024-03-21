@@ -62,8 +62,8 @@ int coordsToPoints(bool *doubleout, struct PolarCoordinates *c){
 	float big = triple + (DARTBOARD_SIZE / 3)-2; //kleine korrektur
 	float d_double = big + (DARTBOARD_SIZE /18)+2; 
 
-	printf("db: %f	sb: %f	little: %f 	triple: %f 	big: %f	double: %f\n"
-		,db, sb, little, triple, big, d_double);
+	//printf("db: %f	sb: %f	little: %f 	triple: %f 	big: %f	double: %f\n"
+		//,db, sb, little, triple, big, d_double);
 
 
 	if (angle < 9) segmentPoints = 6;
