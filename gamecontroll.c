@@ -53,7 +53,8 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 	
 		
 	first_throw = throw(player, &doubleout, renderer, texture);
-	if (player -> current_score > first_throw){
+	if (player -> current_score > first_throw + 1){
+		player -> current_score -= first_throw;
 		second_throw = throw(player, &doubleout, renderer, texture);
 	} else if (player -> current_score == first_throw){
 		return(update_score(&doubleout, player, first_throw, 0, 0));
@@ -62,16 +63,17 @@ int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Textur
 	}
 
 
-	if (player -> current_score > first_throw + second_throw){
+	if (player -> current_score > second_throw + 1){
+		player -> current_score -= second_throw;
 		third_throw = throw(player, &doubleout, renderer, texture);
-	} else if (player -> current_score == first_throw + second_throw){
-		return(update_score(&doubleout, player, first_throw, second_throw, 0));
-	} else return(tell_score(player));
+	} else if (player -> current_score == second_throw){
+		return(update_score(&doubleout, player, 0, second_throw, 0));
+	} else return(update_score(&doubleout, player, -(first_throw), 0, 0)); //Sollte man sich überwerfen, werden die vorherigen Würfe wieder aufaddiert.
 
 
-	if (player -> current_score >= first_throw + second_throw + third_throw){
-		return(update_score(&doubleout, player, first_throw, second_throw, third_throw));
-	} else return(tell_score(player));
+	if (player -> current_score >= third_throw){
+		return(update_score(&doubleout, player, 0, 0, third_throw));
+	} else return(update_score(&doubleout, player, -(first_throw), -(second_throw), 0)); //Sollte man sich überwerfen, werden die vorherigen Würfe wieder aufaddiert.
 
 }
 
