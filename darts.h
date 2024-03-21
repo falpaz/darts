@@ -20,7 +20,7 @@ enum screen {SCREEN_WIDTH = 720, SCREEN_HEIGHT = 720};
 extern TTF_Font *font;
 
 //score.c
-enum points {POINTS_NEEDED = 101}; //nur zum Arbeiten
+enum points {POINTS_NEEDED = 8}; //nur zum Arbeiten
 
 struct player_score *new_player(void);
 extern struct player_score* player1;
@@ -45,13 +45,13 @@ struct coord{
 };
 
 
-void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture);
-void startScreen(SDL_Window *window, SDL_Renderer *renderer);
+void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Renderer** renderer, SDL_Texture** texture);
+void startScreen(SDL_Renderer *renderer);
 struct coord aim(SDL_Renderer *renderer, SDL_Texture *img, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 void oscillate(SDL_Rect *rect, int axis, int *direction, int SCREEN_WIDTH, int SCREEN_HEIGHT);
 void delay(void);
 SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *text);
-void endScreen(SDL_Window *window, SDL_Renderer *renderer, struct player_score *player);
+void endScreen(SDL_Renderer *renderer, struct player_score *player);
 
 
 //kartToPolar 
@@ -70,7 +70,7 @@ int coordsToPoints(bool *doubleout, struct PolarCoordinates *c);
 
 
 //gamecontrol.c
-int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture);
+int start_game(SDL_Renderer *renderer, SDL_Texture *texture);
 int players_turn(struct player_score *player, SDL_Renderer *renderer, SDL_Texture *texture);
 int throw(struct player_score *player, bool *doubleout, SDL_Renderer *renderer, SDL_Texture *texture);
 
