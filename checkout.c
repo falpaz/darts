@@ -102,7 +102,7 @@ char* checkout (int rest, int darts) {
     check(79,3) return("T19  D11");
     checkl(80,2) return("T20  D10");
     checkl(81,2) return("T19  D12");
-    check(82,2) return("D14  D20");
+    check(82,2) return("T14  D20");
     check(82,3) return("DB  D16");
     checkl(83,2) return("T17  D16");
     checkl(84,2) return("T20  D12");
