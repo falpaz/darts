@@ -15,7 +15,7 @@ int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture)
 		printf("\nPlayer 1 turn: 	score: %d\n", player1 -> current_score);	
 		players_turn(player1, renderer, texture);
 
-		printf("\nPlayer 1 fished turn\n	score: %d\naufnahmen: %d\n",
+		printf("\nPlayer 1 finished turn\n	SCORE: %d\naufnahmen: %d\n",
 		player1 -> current_score, player1 -> aufnahmen);
 
 		if (player1 -> current_score == 0){
@@ -34,7 +34,7 @@ int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture)
 
 		printf("\n");
 
-		printf("\nPlayer 2 finished turn\n      score: %d\naufnahmen: %d\n",
+		printf("\nPlayer 2 finished turn\n      SCORE: %d\naufnahmen: %d\n",
                 player2 -> current_score, player2 -> aufnahmen);
 	}
 	return 1;
