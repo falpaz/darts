@@ -332,7 +332,7 @@ void delay(void){
 }
 
 SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *input){
-    SDL_Color foreground = { 0, 0, 0 };
+    SDL_Color foreground = { 0, 0, 0 , 0};
     SDL_Surface* text_surf = TTF_RenderText_Solid(font, input, foreground);
 	SDL_Texture* text_texture = SDL_CreateTextureFromSurface(renderer, text_surf);
     return text_texture;
@@ -351,19 +351,19 @@ void endScreen(SDL_Renderer *renderer, struct player_score *player){
     	if (winner == NULL) {perror("Malloc"); abort();}
 
     char *aufnahmencount = malloc(50 * sizeof(char));
-	if (aufnahmencount == NULL) perror("Malloc");
+	if (aufnahmencount == NULL) {perror("Malloc"); abort();}
 
     char *averagecount = malloc(50 * sizeof(char));
-	if (averagecount == NULL) perror("Malloc");
+	if (averagecount == NULL) {perror("Malloc"); abort();}
 
     char *tonscount = malloc(50 * sizeof(char));
-	if (tonscount == NULL) perror("Malloc");
+	if (tonscount == NULL) {perror("Malloc"); abort();}
 
     char *fortytonscount = malloc(50 * sizeof(char));
-	if (fortytonscount == NULL) perror("Malloc");
+	if (fortytonscount == NULL) {perror("Malloc"); abort();}
 
     char *eightytonscount = malloc(50 * sizeof(char));
-	if (eightytonscount == NULL) perror("Malloc");
+	if (eightytonscount == NULL) {perror("Malloc"); abort();}
 
 
     sprintf(winner, "%s hat gewonnen!", player->name);
