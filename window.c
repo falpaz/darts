@@ -143,17 +143,17 @@ struct coord aim(SDL_Renderer *renderer, SDL_Texture *texture, int SCREEN_WIDTH,
     SDL_Rect player1checkout = {.x=40, .y=630, .w=120, .h = 60};
     SDL_Rect player2checkout = {.x=(SCREEN_WIDTH-160), .y=630, .w=120, .h = 60};
     char *score1 = malloc(30 * sizeof(char));
-    	if ((score1 == NULL)) perror("Malloc");
+    	if (score1 == NULL) perror("Malloc");
     char *score2 = malloc(30 * sizeof(char));
-    	if ((score2 == NULL)) perror("Malloc");
+    	if (score2 == NULL) perror("Malloc");
     char *darts1 = malloc(30 * sizeof(char));
-    	if ((darts1 == NULL)) perror("Malloc");
+    	if (darts1 == NULL) perror("Malloc");
     char *darts2 = malloc(30 * sizeof(char));
-    	if ((darts2 == NULL)) perror("Malloc");
+    	if (darts2 == NULL) perror("Malloc");
     char *checkout1 = malloc(30 * sizeof(char));
-    	if ((checkout1 == NULL)) perror("Malloc");
+    	if (checkout1 == NULL) perror("Malloc");
     char *checkout2 = malloc(30 * sizeof(char));
-    	if ((checkout2 == NULL)) perror("Malloc");
+    	if (checkout2 == NULL) perror("Malloc");
     SDL_Event e;
     const int xBias = 3;
 	const int yBias =  3; //korrektion der Dartscheibe
