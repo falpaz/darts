@@ -7,7 +7,7 @@ struct player_score* player2;
 
 
 //Function for creating window
-void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Surface** screenSurface, SDL_Renderer** renderer, SDL_Texture** texture){
+void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_Renderer** renderer, SDL_Texture** texture){
     //Initialize SDL
     if( SDL_Init( SDL_INIT_VIDEO ) < 0 )
     {
@@ -46,7 +46,7 @@ void createWindow(int SCREEN_WIDTH, int SCREEN_HEIGHT, SDL_Window** window, SDL_
         }
     }
 }
-void startScreen(SDL_Window *window, SDL_Renderer *renderer){
+void startScreen(SDL_Renderer *renderer){
     SDL_Event event;
     SDL_Rect top_rect = {.x=160, .y=160, .w=400, .h=200};
     SDL_Rect bottom_rect = {.x=210, .y=350, .w=300, .h=100};
@@ -333,7 +333,7 @@ SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *input){
     return text_texture;
 }
 
-void endScreen(SDL_Window *window, SDL_Renderer *renderer, struct player_score *player){
+void endScreen(SDL_Renderer *renderer, struct player_score *player){
     SDL_Event event;
     SDL_Rect top_rect = {.x=160, .y=160, .w=400, .h=200};
     SDL_Rect bottom_rect = {.x=210, .y=350, .w=300, .h=100};

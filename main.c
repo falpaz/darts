@@ -16,7 +16,7 @@ int main(void)
  //   struct coord coords;
  
 
-    createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &surface, &renderer, &texture);
+    createWindow(SCREEN_WIDTH, SCREEN_HEIGHT, &window, &renderer, &texture);
 
     
   
