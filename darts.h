@@ -44,7 +44,7 @@ struct PolarCoordinates{
 int absToRelCoords(struct coord *c);
 
 //score.c
-enum points {POINTS_NEEDED = 501};
+enum points {POINTS_NEEDED = 101}; //nur zum Arbeiten
 
 struct player_score *new_player(void);
 extern struct player_score* player1;

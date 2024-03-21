@@ -20,6 +20,7 @@ int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture)
 
 		if (player1 -> current_score == 0){
 			printf("Player 1 won with %d Aufnahmen!. Congrats!!! \n", player1 -> aufnahmen );
+			endScreen(window, renderer);
 			return 0;
 		}
 
@@ -29,7 +30,8 @@ int start_game(SDL_Window *window, SDL_Renderer *renderer, SDL_Texture *texture)
 		
 		if (player2 -> current_score == 0){
                             printf("Player 2 won with %d Aufnahmen!. Congrats!!! \n", player2 -> aufnahmen );
-                            return 0;
+                            endScreen(window, renderer);
+			    return 0;
                     }
 
 		printf("\n");

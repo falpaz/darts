@@ -300,3 +300,30 @@ SDL_Texture *writeToScreen(SDL_Renderer *renderer, char *input){
 	SDL_Texture* text_texture = SDL_CreateTextureFromSurface(renderer, text_surf);
     return text_texture;
 }
+
+void endScreen(SDL_Window *window, SDL_Renderer *renderer){
+    SDL_Event event;
+    SDL_Rect top_rect = {.x=160, .y=160, .w=400, .h=200};
+    SDL_Rect bottom_rect = {.x=210, .y=350, .w=300, .h=100};
+    SDL_Texture *top_field = writeToScreen(renderer, "Jemand hat gewonnen");
+    SDL_Texture *bottom_field = writeToScreen(renderer, "Press       Any     Key     To      Continue");
+
+    bool current_screen = true;
+       while(current_screen){
+        while(SDL_PollEvent(&event) != 0){
+            switch(event.type){
+                case SDL_QUIT:
+                    exit(0);
+                case SDL_KEYDOWN:
+                    current_screen = false;
+                    break;
+            }
+        }
+        SDL_SetRenderDrawColor(renderer, 0xA9, 0xA9, 0xA9, 255);
+        SDL_RenderClear(renderer);
+        SDL_RenderCopy(renderer, top_field, NULL, &top_rect);
+        SDL_RenderCopy(renderer, bottom_field, NULL, &bottom_rect);
+        SDL_RenderPresent(renderer);
+        delay();
+    }
+}
